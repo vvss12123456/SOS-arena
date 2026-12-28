@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>SOS Arena</title>
   <link rel="manifest" href="manifest.json?v=2" />
-  <meta name="theme-color" content="#9333EA" />
+  <meta name="theme-color" content="#4f46e5" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -14,6 +14,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-192.png?v=2" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -1451,6 +1454,429 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    /* === BINGO-STYLE INTERFACE OVERRIDES (Game settings, rules & board untouched) === */
+    body {
+      background: #f6f7fb !important;
+      color: #0f172a !important;
+    }
+    .app-root {
+      --accent: #4f46e5;
+      --accent-2: #7c3aed;
+      --accent-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --logo-bg: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --p1-color: #4f46e5;
+      --p2-color: #ec4899;
+      --radius: 18px;
+    }
+    .screen-splash {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #c026d3 100%);
+    }
+    /* Sticky white translucent Bingo-style topbar */
+    .auth-topbar,
+    .topbar {
+      background: rgba(255, 255, 255, 0.92) !important;
+      color: #0f172a !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0 !important;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .nav-brand-title {
+      color: #0f172a !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.02em;
+    }
+    .nav-brand-sub {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .nav-profile-btn {
+      background: #eef2ff !important;
+      border: 1px solid #c7d2fe !important;
+      color: #3730a3 !important;
+      border-radius: 14px !important;
+      padding: 4px 10px 4px 5px !important;
+      box-shadow: 0 1px 2px rgba(79, 70, 229, 0.08);
+    }
+    .nav-username {
+      color: #312e81 !important;
+      font-weight: 800 !important;
+    }
+    .nav-usercode {
+      color: #6366f1 !important;
+      opacity: 0.9 !important;
+    }
+    .nav-back-btn,
+    .nav-icon-btn {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      color: #334155 !important;
+      border-radius: 12px !important;
+    }
+    .nav-icon-btn:hover,
+    .nav-back-btn:hover {
+      background: #f1f5f9 !important;
+    }
+    /* Main content centered like Bingo */
+    .main-content {
+      width: 100%;
+    }
+    .page:not(.page-game) {
+      max-width: 780px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    /* Bingo-style Auth Card */
+    .screen-auth {
+      background: #f6f7fb !important;
+    }
+    .auth-card {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 24px !important;
+      box-shadow: 0 18px 44px rgba(79, 70, 229, 0.10) !important;
+      padding: 22px 20px !important;
+      max-width: 420px;
+    }
+    .auth-tabs {
+      background: #f1f5f9 !important;
+      border: none !important;
+      padding: 4px !important;
+      border-radius: 12px !important;
+    }
+    .auth-tab {
+      color: #64748b !important;
+      font-weight: 700 !important;
+      border-radius: 9px !important;
+    }
+    .auth-tab.active {
+      background: #ffffff !important;
+      color: #4f46e5 !important;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.10) !important;
+    }
+    /* Inputs */
+    .field-group input,
+    input[type="search"],
+    input[type="text"],
+    input[type="password"] {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .field-group input:focus,
+    input[type="search"]:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+    }
+    /* Bingo Hero Banner on Home */
+    .bingo-hero {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #c026d3 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 18px 18px;
+      box-shadow: 0 12px 26px rgba(79, 70, 229, 0.22);
+      margin-bottom: 4px;
+    }
+    .bingo-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+    .bingo-hero h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .bingo-hero p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(238, 242, 255, 0.94);
+    }
+    /* Cards */
+    .card,
+    .stat-card,
+    .mode-card {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 18px !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .mode-card:hover,
+    .stat-card:hover {
+      border-color: #c7d2fe !important;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.09) !important;
+    }
+    .page-head h2 {
+      color: #0f172a;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .btn-primary {
+      background: #4f46e5 !important;
+      color: #ffffff !important;
+      border-radius: 12px !important;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22) !important;
+    }
+    .btn-primary:hover {
+      background: #4338ca !important;
+    }
+    .btn-outline {
+      background: #eef2ff !important;
+      border: 1px solid #c7d2fe !important;
+      color: #4338ca !important;
+      border-radius: 12px !important;
+      font-weight: 700 !important;
+    }
+    .ach-summary-card {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.20) !important;
+    }
+    .rank-row {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+    }
+    .rank-row.is-me {
+      background: #eef2ff;
+      border-color: #a5b4fc;
+    }
+    .podium-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+    }
+    .podium-card.first {
+      border-color: #fbbf24;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    }
+    /* Keep dark theme readable if toggled in Game Settings */
+    .app-root[data-theme="dark"] .topbar,
+    .app-root[data-theme="dark"] .auth-topbar {
+      background: rgba(15, 23, 42, 0.92) !important;
+      border-bottom-color: rgba(148, 163, 184, 0.22) !important;
+      color: #f8fafc !important;
+    }
+    .app-root[data-theme="dark"] .nav-brand-title {
+      color: #f8fafc !important;
+    }
+    .app-root[data-theme="dark"] .card,
+    .app-root[data-theme="dark"] .stat-card,
+    .app-root[data-theme="dark"] .mode-card,
+    .app-root[data-theme="dark"] .auth-card,
+    .app-root[data-theme="dark"] .rank-row,
+    .app-root[data-theme="dark"] .podium-card {
+      background: #1e293b !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+      color: #f8fafc !important;
+    }
+
+
+    /* === FRIENDS: STAR, ONLINE/OFFLINE & BOT TOGGLE === */
+    .star-friend-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #94a3b8;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .star-friend-btn.starred {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #f59e0b;
+    }
+    .star-friend-btn:active { transform: scale(0.92); }
+    .online-dot.offline {
+      background: #94a3b8 !important;
+      box-shadow: 0 0 0 2px #ffffff;
+    }
+    .status-pill-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 5px;
+      border: 1px solid transparent;
+    }
+    .status-pill-inline.online {
+      background: #ecfdf5;
+      color: #059669;
+      border-color: #a7f3d0;
+    }
+    .status-pill-inline.offline {
+      background: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1;
+    }
+    .bot-toggle-pill { cursor: pointer; }
+    .btn-offline-disabled {
+      background: #e2e8f0 !important;
+      color: #64748b !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+      cursor: not-allowed !important;
+    }
+    /* === PASS & PLAY TURN TIMER LEVER === */
+    .pass-timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .pass-timer-title { font-size: 13px; font-weight: 800; color: #0f172a; }
+    .pass-timer-sub { font-size: 11px; font-weight: 600; color: #64748b; margin-top: 2px; }
+    .lever-switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+    .lever-switch input { opacity: 0; width: 0; height: 0; }
+    .lever-slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 999px; transition: background 0.2s ease; }
+    .lever-slider::before {
+      content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px;
+      background: #ffffff; border-radius: 50%; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22); transition: transform 0.2s ease;
+    }
+    .lever-switch input:checked + .lever-slider { background: #4f46e5; }
+    .lever-switch input:checked + .lever-slider::before { transform: translateX(20px); }
+    /* === BINGO-STYLE PROFILE & AVATAR PICKER === */
+    .bingo-avatar-tabs { display: inline-flex; align-items: center; gap: 4px; background: #f1f5f9; padding: 3px; border-radius: 10px; }
+    .bingo-avatar-tab { border: none; background: transparent; color: #64748b; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+    .bingo-avatar-tab.active { background: #ffffff; color: #4f46e5; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10); }
+    .bingo-avatar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .bingo-avatar-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      padding: 7px 4px; border-radius: 14px; border: 2px solid #e2e8f0; background: #f8fafc; cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+    }
+    .bingo-avatar-tile.selected { border-color: #4f46e5; background: #eef2ff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.16); }
+    .bingo-avatar-tile:active { transform: scale(0.95); }
+    .bingo-avatar-tile img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; display: block; }
+    .bingo-avatar-tile .av-emoji { font-size: 28px; line-height: 44px; height: 44px; }
+    .bingo-avatar-tile span.av-lbl { font-size: 10px; font-weight: 800; color: #334155; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-upload-photo {
+      width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1.5px dashed #cbd5e1;
+      background: #f8fafc; color: #334155; font-size: 12px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-upload-photo:hover { background: #eef2ff; border-color: #818cf8; color: #4338ca; }
+    .pp-avatar-sq img, .nav-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+    .pp-hero-card { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 20px !important; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05) !important; }
+
+
+    /* === BEST FRIEND + EDIT FRIEND SUB-PAGE + ACHIEVEMENT DISPLAY/XP === */
+    .op-rank-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .op-edit-friend-btn {
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #4338ca;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .op-edit-friend-btn:active { transform: scale(0.95); }
+    .best-friend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      margin-left: 5px;
+    }
+    .ach-realistic-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+    }
+    .ach-realistic-icon svg { width: 44px; height: 44px; display: block; }
+    .ach-xp-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+      margin-left: 6px;
+    }
+    .ach-display-btn {
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .ach-display-btn.active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .ach-display-btn:active { transform: scale(0.96); }
+
   </style>
 </head>
 <body>
@@ -1566,7 +1992,10 @@
 
           <div class="nav-brand-center">
             <span id="navAppLogoBtn" class="logo-box logo-sm" role="button" tabindex="0" title="Change App Logo">SOS</span>
-            <span class="nav-brand-title">SOS Arena</span>
+            <div style="text-align:left;line-height:1.1;">
+              <span class="nav-brand-title">SOS Arena</span>
+              <span class="nav-brand-sub">Classic Strategy</span>
+            </div>
           </div>
 
           <button id="btnOpenSettings" class="nav-icon-btn" type="button" aria-label="Settings" title="Settings">
@@ -1580,6 +2009,11 @@
         <main class="main-content">
           <!-- HOME PAGE -->
           <section id="pageHome" class="page active">
+            <div class="bingo-hero">
+              <div class="bingo-hero-badge">Classic Strategy • 8×8 to 15×15 Grids</div>
+              <h1>SOS Arena</h1>
+              <p>Play live with friends, pass &amp; play on one device, or challenge the smart Bot.</p>
+            </div>
             <div class="stats-grid-2">
               <div id="homeCardWins" class="stat-card" tabindex="0">
                 <div id="homeWinsVal" class="stat-val">0</div>
@@ -1717,6 +2151,7 @@
                 <span class="section-label">My Friends</span>
                 <span id="friendsCountBadge" class="count-pill">0</span>
               </div>
+              <input id="inputSearchMyFriends" type="search" placeholder="Search friends by name, alias, or code..." autocomplete="off" />
               <div id="myFriendsList" class="list-stack"></div>
             </div>
           </section>
@@ -1725,6 +2160,17 @@
           <section id="pagePassSetup" class="page">
             <div class="page-head" style="justify-content:center;">
               <h2>Pass and Play</h2>
+            </div>
+
+            <div class="pass-timer-row">
+              <div>
+                <div class="pass-timer-title">Enable the time for your turn</div>
+                <div class="pass-timer-sub">1 min turn timer + 30s warning (Off by default)</div>
+              </div>
+              <label class="lever-switch" aria-label="Enable the time for your turn">
+                <input id="togglePassTurnTimer" type="checkbox" />
+                <span class="lever-slider"></span>
+              </label>
             </div>
 
             <div class="card section-card">
@@ -1801,6 +2247,7 @@
                   <input id="inputCustomName" type="text" placeholder="Enter your player name..." maxlength="14" />
                   <button id="btnSavePlayerName" class="btn btn-primary btn-sm" type="button">Save</button>
                 </div>
+                <div id="epNameError" class="auth-error hidden" style="margin-top:6px;"></div>
               </div>
 
               <div class="sub-block">
@@ -1809,8 +2256,20 @@
               </div>
 
               <div class="sub-block">
-                <div class="sub-block-title">Profile Logos</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                  <div class="sub-block-title" style="margin:0;">Avatar Icon</div>
+                  <div class="bingo-avatar-tabs">
+                    <button type="button" class="bingo-avatar-tab active" data-bav-tab="general">General</button>
+                    <button type="button" class="bingo-avatar-tab" data-bav-tab="marvel">Marvel</button>
+                    <button type="button" class="bingo-avatar-tab" data-bav-tab="harryPotter">Harry Potter</button>
+                  </div>
+                </div>
                 <div id="profileAvatarCategories"></div>
+                <input id="sosAvatarPhotoUpload" type="file" accept="image/*" class="hidden" />
+                <button id="btnSosUploadAvatarPhoto" type="button" class="btn-upload-photo">
+                  <span>📷</span>
+                  <span>Upload Real Photo from Gallery</span>
+                </button>
               </div>
             </div>
 
@@ -1854,10 +2313,9 @@
               <div id="achSummarySub" style="font-size:10.5px;opacity:0.9;font-weight:600;">Complete milestones to discover new achievements!</div>
             </div>
 
-            <div class="pill-toggle-3" id="achFilterGroup">
-              <button class="pill-opt active" data-filter="all" type="button" style="font-size:11px;padding:8px 4px;">Your Achievements</button>
-              <button class="pill-opt" data-filter="active" type="button" style="font-size:11px;padding:8px 4px;">In Progress</button>
-              <button class="pill-opt" data-filter="unlocked" type="button" style="font-size:11px;padding:8px 4px;">Unlocked</button>
+            <div class="pill-toggle-3" id="achFilterGroup" style="grid-template-columns:1fr 1fr;">
+              <button class="pill-opt active" data-filter="achieved" type="button" style="font-size:11.5px;padding:8px 6px;">Achieved Achievements</button>
+              <button class="pill-opt" data-filter="active" type="button" style="font-size:11.5px;padding:8px 6px;">In Progress</button>
             </div>
 
             <div id="achievementsList" class="list-stack"></div>
@@ -2110,6 +2568,16 @@
             </div>
             <div class="setting-row setting-row-col">
               <div>
+                <div class="setting-name">Friends Order</div>
+                <div class="setting-sub">Default (Online &amp; Best Friends) or By Rank</div>
+              </div>
+              <div id="friendsOrderGroup" class="speed-pills" style="grid-template-columns:1fr 1fr;">
+                <button class="speed-btn active" data-forder="default" type="button">Default</button>
+                <button class="speed-btn" data-forder="rank" type="button">By Rank</button>
+              </div>
+            </div>
+            <div class="setting-row setting-row-col">
+              <div>
                 <div class="setting-name">Bot Turn Speed</div>
                 <div class="setting-sub">Control how fast the AI responds</div>
               </div>
@@ -2219,9 +2687,15 @@
             <div class="pp-hero-card">
               <div id="opAvatar" class="pp-avatar-sq">A</div>
               <div class="pp-hero-info">
-                <div class="pp-name-row">
-                  <div id="opName" class="pp-name">Player</div>
-                  <span id="opRankPill" class="count-pill" style="font-size:11px;font-weight:900;flex-shrink:0;">Rank #1</span>
+                <div class="pp-name-row" style="align-items:flex-start;">
+                  <div>
+                    <div id="opName" class="pp-name">Player</div>
+                    <div id="opRealNameSub" class="hidden" style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-top:1px;"></div>
+                  </div>
+                  <div class="op-rank-col">
+                    <span id="opRankPill" class="count-pill" style="font-size:11px;font-weight:900;flex-shrink:0;">Rank #1</span>
+                    <button id="btnEditFriendMeta" class="op-edit-friend-btn" type="button">✏️ Edit</button>
+                  </div>
                 </div>
                 <div class="pp-code-row">
                   <span class="pp-code-text">Code: <span id="opCode">SOS-0000</span></span>
@@ -2258,6 +2732,34 @@
             <button id="btnOtherPlayerRequest" class="btn btn-primary btn-block" style="padding:13px;border-radius:16px;font-size:14.5px;font-weight:800;" type="button">
               Send Friend Request
             </button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- EDIT FRIEND ALIAS & BEST FRIEND SUB-PAGE -->
+      <div id="subPageEditFriend" class="subpage hidden" role="dialog" aria-modal="true">
+        <div class="subpage-sheet" style="max-height:76%;">
+          <div class="subpage-header">
+            <h2 style="font-size:17px;font-weight:900;">Friend Settings</h2>
+            <button id="btnCloseEditFriend" class="subpage-close" type="button" aria-label="Close">✕</button>
+          </div>
+          <div class="subpage-body" style="gap:14px;">
+            <div class="field-group">
+              <label for="inputFriendAlias">Friend Alias (Custom Name)</label>
+              <input id="inputFriendAlias" type="text" maxlength="18" placeholder="Leave blank to use original name" />
+            </div>
+            <div class="pass-timer-row">
+              <div>
+                <div class="pass-timer-title">Make Best Friend</div>
+                <div class="pass-timer-sub">Best Friends appear at the top of your list</div>
+              </div>
+              <label class="lever-switch" aria-label="Make Best Friend">
+                <input id="toggleBestFriend" type="checkbox" />
+                <span class="lever-slider"></span>
+              </label>
+            </div>
+            <button id="btnSaveFriendMeta" class="btn btn-primary btn-block" type="button">Save Changes</button>
           </div>
         </div>
       </div>
@@ -2399,7 +2901,7 @@
           <div class="modal-emoji">⚠️</div>
           <h3 style="color:#EF4444;">Warning: You are at risk</h3>
           <p id="turnWarningText">You didn't move in time! Tap below within <strong>20s</strong> to stay in the match (your turn will pass to your opponent).</p>
-          <div id="turnWarningCountdown" class="go-points-pill" style="background:rgba(239,68,68,0.14);color:#EF4444;margin-bottom:12px;">20s remaining</div>
+          <div id="turnWarningCountdown" class="go-points-pill" style="background:rgba(239,68,68,0.14);color:#EF4444;margin-bottom:12px;">30s remaining</div>
           <button id="btnYesImIn" class="btn btn-primary btn-block" type="button">Yes, I am in</button>
         </div>
       </div>
@@ -2435,7 +2937,7 @@
 
       var STORAGE_KEY = "sos_arena_redmi_offline_v2";
       var ACCOUNTS_KEY = "sos_arena_accounts_v1";
-      var suSelectedColor = "#9333EA";
+      var suSelectedColor = "#4f46e5";
 
       var EYE_OPEN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
       var EYE_CLOSED_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 5c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.49"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
@@ -2472,6 +2974,42 @@
           return [{ username: "demo", code: "SOS-1001", password: "1234", profileColor: "#9333EA" }];
         }
       }
+
+      async function isUsernameAlreadyInUse(name, excludeCode) {
+        var target = String(name || "").trim().toLowerCase();
+        if (!target) return false;
+        var ex = String(excludeCode || "").trim().toLowerCase();
+        var locals = loadAccounts();
+        for (var i = 0; i < locals.length; i++) {
+          var a = locals[i];
+          if (!a || !a.username) continue;
+          if (ex && String(a.code || "").toLowerCase() === ex) continue;
+          if (String(a.username).trim().toLowerCase() === target) return true;
+        }
+        for (var j = 0; j < WORLD_PLAYERS.length; j++) {
+          var wp = WORLD_PLAYERS[j];
+          if (!wp || !wp.name) continue;
+          if (ex && String(wp.code || "").toLowerCase() === ex) continue;
+          if (String(wp.name).trim().toLowerCase() === target) return true;
+        }
+        try {
+          var res = await fetch(DB_URL + "sos_users.json");
+          if (res.ok) {
+            var data = await res.json();
+            if (data && typeof data === "object") {
+              var codes = Object.keys(data);
+              for (var k = 0; k < codes.length; k++) {
+                var c = codes[k];
+                if (ex && c.toLowerCase() === ex) continue;
+                var rec = data[c];
+                if (rec && rec.name && String(rec.name).trim().toLowerCase() === target) return true;
+              }
+            }
+          }
+        } catch (e) {}
+        return false;
+      }
+
       function saveAccounts(list) {
         try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(list)); } catch (e) {}
       }
@@ -2502,6 +3040,436 @@
         setAuthTab("signin");
         var p = $("siPwd"); if (p) p.value = "";
       }
+
+
+    function svg3d(svgBody, bg1, bg2, rim = '#ffffff') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 100 100" shape-rendering="geometricPrecision">`
+        + `<defs>`
+        + `<radialGradient id="bg3d" cx="32%" cy="24%" r="82%"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></radialGradient>`
+        + `<radialGradient id="gloss3d" cx="28%" cy="16%" r="52%"><stop offset="0%" stop-color="${rim}" stop-opacity="0.22"/><stop offset="100%" stop-color="${rim}" stop-opacity="0"/></radialGradient>`
+        + `</defs>`
+        + `<rect width="100" height="100" rx="22" fill="url(#bg3d)"/>`
+        + `<ellipse cx="50" cy="91" rx="32" ry="7" fill="#000000" opacity="0.26"/>`
+        + `<g>${svgBody}</g>`
+        + `<rect width="100" height="100" rx="22" fill="url(#gloss3d)" pointer-events="none"/>`
+        + `<rect x="1" y="1" width="98" height="98" rx="21" fill="none" stroke="${rim}" stroke-opacity="0.22" stroke-width="1.5"/>`
+        + `</svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const AVATAR_PORTRAIT_MAP = {
+      // ===== PERSON (3D PORTRAITS) =====
+      'gen:cool': svg3d(
+        '<defs><radialGradient id="sk1" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="60%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs>'
+        + '<circle cx="50" cy="56" r="28" fill="url(#sk1)"/>'
+        + '<path d="M22 46c2-19 14-29 28-29s26 10 28 29c-7-8-15-10-28-10s-21 2-28 10z" fill="#1e293b"/>'
+        + '<rect x="25" y="47" width="22" height="13" rx="4.5" fill="#0f172a"/><rect x="53" y="47" width="22" height="13" rx="4.5" fill="#0f172a"/><rect x="46" y="51" width="8" height="3" fill="#0f172a"/>'
+        + '<path d="M29 50h12l-6 7zM57 50h12l-6 7z" fill="#38bdf8" opacity="0.65"/>'
+        + '<path d="M39 71q11 7 22 0" stroke="#78350f" stroke-width="3.2" fill="none" stroke-linecap="round"/>',
+        '#4f46e5', '#1e1b4b', '#93c5fd'
+      ),
+      'gen:gamer': svg3d(
+        '<defs><radialGradient id="skg" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#ffedd5"/><stop offset="65%" stop-color="#fdba74"/><stop offset="100%" stop-color="#c2410c"/></radialGradient></defs>'
+        + '<path d="M17 52c0-21 15-35 33-35s33 14 33 35" stroke="#22d3ee" stroke-width="7.5" fill="none"/>'
+        + '<rect x="11" y="44" width="12" height="25" rx="6" fill="#06b6d4"/><rect x="77" y="44" width="12" height="25" rx="6" fill="#06b6d4"/>'
+        + '<circle cx="50" cy="58" r="24" fill="url(#skg)"/>'
+        + '<path d="M26 49c4-14 14-20 24-20s20 6 24 20c-8-5-16-7-24-7s-16 2-24 7z" fill="#1e1b4b"/>'
+        + '<circle cx="41" cy="57" r="3.6" fill="#0f172a"/><circle cx="59" cy="57" r="3.6" fill="#0f172a"/>'
+        + '<circle cx="40" cy="55.8" r="1.2" fill="#ffffff"/><circle cx="58" cy="55.8" r="1.2" fill="#ffffff"/>'
+        + '<path d="M42 69q8 6 16 0" stroke="#9a3412" stroke-width="3" fill="none" stroke-linecap="round"/>',
+        '#312e81', '#0f172a', '#22d3ee'
+      ),
+      'gen:royal': svg3d(
+        '<defs><radialGradient id="skr" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="65%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#b45309"/></radialGradient><linearGradient id="crg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient></defs>'
+        + '<circle cx="50" cy="61" r="25" fill="url(#skr)"/>'
+        + '<path d="M25 43l9-23 16 14 16-14 9 23z" fill="url(#crg)" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>'
+        + '<circle cx="34" cy="20" r="3.8" fill="#f43f5e"/><circle cx="50" cy="18" r="4.2" fill="#38bdf8"/><circle cx="66" cy="20" r="3.8" fill="#10b981"/>'
+        + '<circle cx="41" cy="60" r="3.5" fill="#1e293b"/><circle cx="59" cy="60" r="3.5" fill="#1e293b"/>'
+        + '<circle cx="40" cy="58.8" r="1.2" fill="#ffffff"/><circle cx="58" cy="58.8" r="1.2" fill="#ffffff"/>'
+        + '<path d="M41 72q9 7 18 0" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>',
+        '#7c3aed', '#3b0764', '#fde047'
+      ),
+      'gen:astro': svg3d(
+        '<defs><radialGradient id="ash" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/></radialGradient><radialGradient id="asv" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="45%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></radialGradient></defs>'
+        + '<circle cx="50" cy="52" r="33" fill="url(#ash)"/>'
+        + '<ellipse cx="50" cy="53" rx="23" ry="18" fill="url(#asv)"/>'
+        + '<ellipse cx="42" cy="47" rx="9" ry="4.5" fill="#7dd3fc" opacity="0.55" transform="rotate(-18 42 47)"/>'
+        + '<circle cx="61" cy="55" r="2.2" fill="#fde047"/><circle cx="38" cy="60" r="1.5" fill="#e2e8f0"/>'
+        + '<rect x="35" y="79" width="30" height="10" rx="5" fill="#ef4444"/>',
+        '#0284c7', '#0f172a', '#7dd3fc'
+      ),
+      'gen:ninja': svg3d(
+        '<defs><radialGradient id="njm" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#020617"/></radialGradient></defs>'
+        + '<circle cx="50" cy="54" r="31" fill="url(#njm)"/>'
+        + '<rect x="22" y="43" width="56" height="16" rx="8" fill="#fed7aa"/>'
+        + '<rect x="18" y="31" width="64" height="10" rx="4" fill="#e11d48"/>'
+        + '<path d="M77 35l14-5-3 9 10 3-17 2z" fill="#e11d48"/>'
+        + '<path d="M31 48l13 3.5-13 2zM69 48l-13 3.5 13 2z" fill="#0f172a"/>'
+        + '<circle cx="39" cy="51.5" r="2.6" fill="#0f172a"/><circle cx="61" cy="51.5" r="2.6" fill="#0f172a"/>',
+        '#475569', '#0f172a', '#fb7185'
+      ),
+      'gen:champ': svg3d(
+        '<defs><linearGradient id="trp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient></defs>'
+        + '<path d="M29 22h42v22c0 14-9 24-21 24s-21-10-21-24z" fill="url(#trp)" stroke="#854d0e" stroke-width="2"/>'
+        + '<path d="M29 28h-10c0 12 4 18 10 18m42-18h10c0 12-4 18-10 18" stroke="#facc15" stroke-width="4" fill="none"/>'
+        + '<rect x="44" y="66" width="12" height="12" fill="#ca8a04"/><rect x="32" y="76" width="36" height="9" rx="4" fill="#854d0e"/>'
+        + '<polygon points="50,30 53,39 62,39 55,44 58,53 50,48 42,53 45,44 38,39 47,39" fill="#ffffff"/>',
+        '#10b981', '#064e3b', '#fde047'
+      ),
+
+      // ===== ANIMAL (3D PORTRAITS) =====
+      'ani:lion': svg3d(
+        '<defs><radialGradient id="lmn" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></radialGradient><radialGradient id="lfc" cx="40%" cy="32%" r="65%"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient></defs>'
+        + '<circle cx="50" cy="53" r="36" fill="url(#lmn)"/><circle cx="30" cy="29" r="8" fill="#b45309"/><circle cx="70" cy="29" r="8" fill="#b45309"/>'
+        + '<circle cx="50" cy="54" r="24" fill="url(#lfc)"/>'
+        + '<circle cx="41" cy="50" r="3.8" fill="#1e293b"/><circle cx="59" cy="50" r="3.8" fill="#1e293b"/>'
+        + '<circle cx="40" cy="48.8" r="1.3" fill="#ffffff"/><circle cx="58" cy="48.8" r="1.3" fill="#ffffff"/>'
+        + '<polygon points="44,58 56,58 50,65" fill="#78350f"/><path d="M50 65v5m-7-2q7 6 14 0" stroke="#78350f" stroke-width="2.8" fill="none" stroke-linecap="round"/>',
+        '#f59e0b', '#78350f', '#fde68a'
+      ),
+      'ani:tiger': svg3d(
+        '<defs><radialGradient id="tgf" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#fdba74"/><stop offset="60%" stop-color="#f97316"/><stop offset="100%" stop-color="#9a3412"/></radialGradient></defs>'
+        + '<circle cx="28" cy="30" r="9" fill="#ea580c"/><circle cx="72" cy="30" r="9" fill="#ea580c"/>'
+        + '<ellipse cx="50" cy="55" rx="30" ry="27" fill="url(#tgf)"/>'
+        + '<ellipse cx="50" cy="65" rx="18" ry="13" fill="#fff7ed"/>'
+        + '<path d="M38 30l4 9M50 28v10M62 30l-4 9M22 48l10 3M78 48l-10 3M23 58l9-1M77 58l-9-1" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>'
+        + '<circle cx="39" cy="51" r="4" fill="#fef08a"/><circle cx="61" cy="51" r="4" fill="#fef08a"/>'
+        + '<circle cx="39" cy="51" r="2.2" fill="#0f172a"/><circle cx="61" cy="51" r="2.2" fill="#0f172a"/>'
+        + '<polygon points="45,59 55,59 50,65" fill="#e11d48"/><path d="M50 65v4m-6-1q6 5 12 0" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+        '#ea580c', '#431407', '#fdba74'
+      ),
+      'ani:wolf': svg3d(
+        '<defs><radialGradient id="wlf" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></radialGradient></defs>'
+        + '<polygon points="24,42 29,15 44,32" fill="#475569"/><polygon points="76,42 71,15 56,32" fill="#475569"/>'
+        + '<polygon points="28,37 31,21 40,33" fill="#cbd5e1"/><polygon points="72,37 69,21 60,33" fill="#cbd5e1"/>'
+        + '<path d="M22 50c0-16 12-24 28-24s28 8 28 24l-10 26c-6 8-12 10-18 10s-12-2-18-10z" fill="url(#wlf)"/>'
+        + '<path d="M32 58l18 26 18-26-10 4-8-6-8 6z" fill="#e2e8f0"/>'
+        + '<polygon points="33,47 45,51 35,54" fill="#38bdf8"/><polygon points="67,47 55,51 65,54" fill="#38bdf8"/>'
+        + '<polygon points="45,67 55,67 50,73" fill="#0f172a"/>',
+        '#1e3a8a', '#0f172a', '#7dd3fc'
+      ),
+      'ani:panda': svg3d(
+        '<circle cx="27" cy="29" r="10" fill="#0f172a"/><circle cx="73" cy="29" r="10" fill="#0f172a"/>'
+        + '<ellipse cx="50" cy="56" rx="31" ry="28" fill="#f8fafc"/>'
+        + '<ellipse cx="37" cy="53" rx="9" ry="11" fill="#0f172a" transform="rotate(-15 37 53)"/>'
+        + '<ellipse cx="63" cy="53" rx="9" ry="11" fill="#0f172a" transform="rotate(15 63 53)"/>'
+        + '<circle cx="38" cy="52" r="3" fill="#ffffff"/><circle cx="62" cy="52" r="3" fill="#ffffff"/>'
+        + '<circle cx="38.5" cy="52" r="1.5" fill="#0f172a"/><circle cx="61.5" cy="52" r="1.5" fill="#0f172a"/>'
+        + '<ellipse cx="50" cy="63" rx="5.5" ry="3.8" fill="#0f172a"/><path d="M44 70q6 5 12 0" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+        '#10b981', '#064e3b', '#a7f3d0'
+      ),
+      'ani:fox': svg3d(
+        '<defs><radialGradient id="fxg" cx="38%" cy="30%" r="70%"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#c2410c"/></radialGradient></defs>'
+        + '<polygon points="22,44 26,14 45,32" fill="#ea580c"/><polygon points="78,44 74,14 55,32" fill="#ea580c"/>'
+        + '<polygon points="26,38 29,20 40,33" fill="#fff7ed"/><polygon points="74,38 71,20 60,33" fill="#fff7ed"/>'
+        + '<path d="M20 50c0-15 13-24 30-24s30 9 30 24l-14 26c-6 8-10 10-16 10s-10-2-16-10z" fill="url(#fxg)"/>'
+        + '<path d="M22 56c10 2 18 8 28 24 10-16 18-22 28-24l-12 22c-6 7-10 8-16 8s-10-1-16-8z" fill="#fff7ed"/>'
+        + '<circle cx="38" cy="51" r="3.6" fill="#0f172a"/><circle cx="62" cy="51" r="3.6" fill="#0f172a"/>'
+        + '<circle cx="37" cy="49.8" r="1.2" fill="#ffffff"/><circle cx="61" cy="49.8" r="1.2" fill="#ffffff"/>'
+        + '<circle cx="50" cy="69" r="4" fill="#0f172a"/>',
+        '#f97316', '#7c2d12', '#fed7aa'
+      ),
+      'ani:eagle': svg3d(
+        '<defs><radialGradient id="egw" cx="40%" cy="28%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></radialGradient></defs>'
+        + '<path d="M22 86c0-14 12-22 28-22s28 8 28 22z" fill="#451a03"/>'
+        + '<path d="M25 50c0-20 11-31 25-31s25 11 25 31l-4 22-8-6-7 7-6-6-6 6-7-7-8 6z" fill="url(#egw)"/>'
+        + '<path d="M31 45l14 4M69 45l-14 4" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>'
+        + '<circle cx="38" cy="51" r="3.5" fill="#f59e0b"/><circle cx="62" cy="51" r="3.5" fill="#f59e0b"/>'
+        + '<circle cx="38" cy="51" r="1.8" fill="#0f172a"/><circle cx="62" cy="51" r="1.8" fill="#0f172a"/>'
+        + '<path d="M43 56h14l-7 16z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>',
+        '#0369a1', '#0f172a', '#bae6fd'
+      ),
+      'ani:shark': svg3d(
+        '<defs><radialGradient id="shk" cx="38%" cy="30%" r="70%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></radialGradient></defs>'
+        + '<polygon points="50,12 64,34 38,34" fill="#475569"/>'
+        + '<ellipse cx="50" cy="56" rx="32" ry="27" fill="url(#shk)"/>'
+        + '<path d="M24 62c8-8 44-8 52 0-4 14-14 21-26 21s-22-7-26-21z" fill="#f8fafc"/>'
+        + '<circle cx="36" cy="49" r="3.8" fill="#0f172a"/><circle cx="64" cy="49" r="3.8" fill="#0f172a"/>'
+        + '<circle cx="35" cy="47.8" r="1.3" fill="#ffffff"/><circle cx="63" cy="47.8" r="1.3" fill="#ffffff"/>'
+        + '<path d="M31 64q19 12 38 0z" fill="#be123c"/><path d="M34 65l4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5" stroke="#ffffff" stroke-width="2.2" fill="none"/>',
+        '#0284c7', '#082f49', '#38bdf8'
+      ),
+      'ani:dragon': svg3d(
+        '<defs><radialGradient id="drg" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient></defs>'
+        + '<path d="M26 34l-10-18 18 10M74 34l10-18-18 10" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>'
+        + '<path d="M24 48c0-16 11-24 26-24s26 8 26 24l-8 28c-5 8-11 10-18 10s-13-2-18-10z" fill="url(#drg)"/>'
+        + '<polygon points="32,46 46,51 35,55" fill="#fef08a"/><polygon points="68,46 54,51 65,55" fill="#fef08a"/>'
+        + '<rect x="38" y="48" width="2.2" height="6" fill="#0f172a"/><rect x="60" y="48" width="2.2" height="6" fill="#0f172a"/>'
+        + '<circle cx="44" cy="65" r="2.5" fill="#450a0a"/><circle cx="56" cy="65" r="2.5" fill="#450a0a"/>'
+        + '<path d="M38 74l5 5 7-4 7 4 5-5" stroke="#fef08a" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+        '#991b1b', '#1c1917', '#fbbf24'
+      ),
+
+      // ===== MARVEL (REALISTIC 3D-MODELED PORTRAITS) =====
+      'mvl:ironman': svg3d(
+        '<defs><linearGradient id="imR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="35%" stop-color="#dc2626"/><stop offset="80%" stop-color="#991b1b"/><stop offset="100%" stop-color="#450a0a"/></linearGradient>'
+        + '<linearGradient id="imG" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#fef9c3"/><stop offset="32%" stop-color="#facc15"/><stop offset="72%" stop-color="#ca8a04"/><stop offset="100%" stop-color="#713f12"/></linearGradient>'
+        + '<radialGradient id="imE" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></radialGradient></defs>'
+        + '<circle cx="50" cy="50" r="41" fill="#38bdf8" opacity="0.18"/>'
+        + '<path d="M23 39c0-18 11-28 27-28s27 10 27 28l-3 30c-3 12-11 19-24 20-13-1-21-8-24-20z" fill="url(#imR)" stroke="#450a0a" stroke-width="1.8"/>'
+        + '<path d="M29 29l9-9 4 11h16l4-11 9 9 3 19-5 25-11 11h-16l-11-11-5-25z" fill="url(#imG)" stroke="#78350f" stroke-width="1.3"/>'
+        + '<path d="M38 13h24l-4 18h-16z" fill="url(#imR)" stroke="#7f1d1d" stroke-width="1.2"/>'
+        + '<path d="M31 27c8-4 14-4 19-4" stroke="#ffffff" stroke-width="2" opacity="0.45" fill="none" stroke-linecap="round"/>'
+        + '<path d="M26 45l20 4.5-2 8-15-3.5zM74 45l-20 4.5 2 8 15-3.5z" fill="#7f1d1d"/>'
+        + '<polygon points="30,47 45,50 43,55.5 31.5,52.5" fill="url(#imE)"/>'
+        + '<polygon points="70,47 55,50 57,55.5 68.5,52.5" fill="url(#imE)"/>'
+        + '<path d="M35 66l6-3h18l6 3-3 5.5h-24z" fill="url(#imR)" stroke="#450a0a" stroke-width="1.2"/>'
+        + '<path d="M39 76.5h22l-4 6h-14z" fill="#991b1b"/>'
+        + '<path d="M33 34l4 8M67 34l-4 8M31 58l7 6M69 58l-7 6" stroke="#854d0e" stroke-width="1.6" stroke-linecap="round"/>',
+        '#7f1d1d', '#1c0505', '#facc15'
+      ),
+      'mvl:spiderman': svg3d(
+        '<defs><radialGradient id="spR" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#f87171"/><stop offset="48%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>'
+        + '<linearGradient id="spL" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs>'
+        + '<ellipse cx="50" cy="52" rx="31" ry="35" fill="url(#spR)" stroke="#450a0a" stroke-width="1.8"/>'
+        + '<path d="M50 17v70M19 52h62M27 26l46 52M73 26l-46 52" stroke="#450a0a" stroke-width="1.5" opacity="0.6"/>'
+        + '<ellipse cx="50" cy="52" rx="18" ry="21" fill="none" stroke="#450a0a" stroke-width="1.3" opacity="0.55"/>'
+        + '<ellipse cx="50" cy="52" rx="26" ry="30" fill="none" stroke="#450a0a" stroke-width="1.1" opacity="0.45"/>'
+        + '<path d="M24 44c7-5 18 1 22 13-7 5-17 3-22-13z" fill="url(#spL)" stroke="#0f172a" stroke-width="4.2" stroke-linejoin="round"/>'
+        + '<path d="M76 44c-7-5-18 1-22 13 7 5 17 3 22-13z" fill="url(#spL)" stroke="#0f172a" stroke-width="4.2" stroke-linejoin="round"/>'
+        + '<path d="M29 46c4-2 8 0 11 5" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>',
+        '#1d4ed8', '#450a0a', '#fca5a5'
+      ),
+      'mvl:captain': svg3d(
+        '<defs><radialGradient id="shR" cx="34%" cy="28%" r="72%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="38%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>'
+        + '<radialGradient id="shS" cx="34%" cy="28%" r="72%"><stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/></radialGradient>'
+        + '<radialGradient id="shB" cx="34%" cy="28%" r="72%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="48%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#172554"/></radialGradient>'
+        + '<linearGradient id="shGl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="42%" stop-color="#ffffff" stop-opacity="0"/><stop offset="100%" stop-color="#000000" stop-opacity="0.28"/></linearGradient></defs>'
+        + '<circle cx="50" cy="50" r="41" fill="url(#shR)" stroke="#450a0a" stroke-width="1.6"/>'
+        + '<circle cx="50" cy="50" r="32.5" fill="url(#shS)" stroke="#475569" stroke-width="1"/>'
+        + '<circle cx="50" cy="50" r="24" fill="url(#shR)" stroke="#7f1d1d" stroke-width="1"/>'
+        + '<circle cx="50" cy="50" r="15.5" fill="url(#shB)" stroke="#172554" stroke-width="1"/>'
+        + '<polygon points="50,35.2 53.7,45.5 64.5,45.8 55.9,52.2 58.9,62.5 50,56.3 41.1,62.5 44.1,52.2 35.5,45.8 46.3,45.5" fill="url(#shS)" stroke="#64748b" stroke-width="0.8"/>'
+        + '<circle cx="50" cy="50" r="41" fill="url(#shGl)"/>',
+        '#1e3a8a', '#020617', '#93c5fd'
+      ),
+      'mvl:thor': svg3d(
+        '<defs><linearGradient id="mjM" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="38%" stop-color="#94a3b8"/><stop offset="78%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>'
+        + '<linearGradient id="mjF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#475569"/></linearGradient>'
+        + '<linearGradient id="mjG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b45309"/><stop offset="50%" stop-color="#78350f"/><stop offset="100%" stop-color="#451a03"/></linearGradient></defs>'
+        + '<path d="M14 20l15 11-7 4 12 15M86 18l-14 13 6 4-11 14M16 76l16-10-4-5 11-9" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '<path d="M14 20l15 11-7 4 12 15M86 18l-14 13 6 4-11 14" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
+        + '<g transform="rotate(-32 50 50)">'
+        + '<rect x="44" y="48" width="12" height="33" rx="3" fill="url(#mjG)" stroke="#291509" stroke-width="1.4"/>'
+        + '<path d="M44 55h12M44 61h12M44 67h12M44 73h12" stroke="#d97706" stroke-width="1.5"/>'
+        + '<rect x="42" y="79" width="16" height="6" rx="2.5" fill="url(#mjM)" stroke="#1e293b" stroke-width="1.2"/>'
+        + '<path d="M50 85c6 3 9 9 4 12s-10-2-6-9" stroke="#92400e" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+        + '<polygon points="20,22 27,15 73,15 80,22 80,44 73,51 27,51 20,44" fill="url(#mjM)" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>'
+        + '<polygon points="27,22 73,22 73,44 27,44" fill="url(#mjF)" stroke="#ffffff" stroke-width="1.1"/>'
+        + '<path d="M33 27h34M33 39h34M43 33h14" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>'
+        + '<rect x="45" y="11" width="10" height="4" rx="1.5" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>'
+        + '</g>',
+        '#0369a1', '#020617', '#38bdf8'
+      ),
+      'mvl:hulk': svg3d(
+        '<defs><radialGradient id="hkS" cx="40%" cy="32%" r="68%"><stop offset="0%" stop-color="#86efac"/><stop offset="42%" stop-color="#22c55e"/><stop offset="82%" stop-color="#15803d"/><stop offset="100%" stop-color="#052e16"/></radialGradient></defs>'
+        + '<path d="M18 96c2-15 15-21 32-21s30 6 32 21z" fill="#15803d" stroke="#052e16" stroke-width="1.8"/>'
+        + '<path d="M21 50c-4 0-6 4-5 10s3 9 7 9M79 50c4 0 6 4 5 10s-3 9-7 9" fill="#15803d" stroke="#052e16" stroke-width="1.5"/>'
+        + '<path d="M23 36c0-15 11-22 27-22s27 7 27 22l2 24c0 17-12 27-29 27S21 77 21 60z" fill="url(#hkS)" stroke="#052e16" stroke-width="2"/>'
+        + '<path d="M19 44c1-19 13-30 31-30 18 0 30 11 31 30l-7-9-6 6-7-8-9 7-8-8-8 7-6-6z" fill="#0f172a"/>'
+        + '<path d="M28 45l19 6 3-3 3 3 19-6" stroke="#052e16" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '<ellipse cx="38" cy="54" rx="6.5" ry="4" fill="#ffffff" stroke="#052e16" stroke-width="1.5"/>'
+        + '<ellipse cx="62" cy="54" rx="6.5" ry="4" fill="#ffffff" stroke="#052e16" stroke-width="1.5"/>'
+        + '<circle cx="39" cy="54" r="2.6" fill="#16a34a"/><circle cx="39" cy="54" r="1.3" fill="#052e16"/><circle cx="38" cy="53" r="0.8" fill="#ffffff"/>'
+        + '<circle cx="61" cy="54" r="2.6" fill="#16a34a"/><circle cx="61" cy="54" r="1.3" fill="#052e16"/><circle cx="60" cy="53" r="0.8" fill="#ffffff"/>'
+        + '<path d="M44 62q6 4 12 0M46 58v3M54 58v3" stroke="#14532d" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+        + '<path d="M33 70c5-3 29-3 34 0l-2 10c-6 3-24 3-30 0z" fill="#ffffff" stroke="#052e16" stroke-width="2.3" stroke-linejoin="round"/>'
+        + '<path d="M34 75h32M41 69v12M50 68v13M59 69v12" stroke="#14532d" stroke-width="1.4"/>',
+        '#166534', '#022c22', '#4ade80'
+      ),
+      'mvl:panther': svg3d(
+        '<defs><radialGradient id="bpS" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#475569"/><stop offset="45%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></radialGradient></defs>'
+        + '<polygon points="25,35 30,13 42,27" fill="url(#bpS)" stroke="#94a3b8" stroke-width="1.6"/>'
+        + '<polygon points="75,35 70,13 58,27" fill="url(#bpS)" stroke="#94a3b8" stroke-width="1.6"/>'
+        + '<ellipse cx="50" cy="54" rx="29" ry="33" fill="url(#bpS)" stroke="#475569" stroke-width="1.8"/>'
+        + '<path d="M34 30l16 9 16-9M29 68l21 11 21-11" stroke="#c084fc" stroke-width="2.5" fill="none" opacity="0.9"/>'
+        + '<polygon points="30,48 45,51 43,56 31,54" fill="#ffffff"/><polygon points="70,48 55,51 57,56 69,54" fill="#ffffff"/>'
+        + '<polygon points="46,61 54,61 50,66" fill="#64748b"/>',
+        '#581c87', '#020617', '#c084fc'
+      ),
+      'mvl:deadpool': svg3d(
+        '<defs><radialGradient id="dpR" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#f87171"/><stop offset="50%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#450a0a"/></radialGradient></defs>'
+        + '<ellipse cx="50" cy="52" rx="30" ry="34" fill="url(#dpR)" stroke="#450a0a" stroke-width="1.8"/>'
+        + '<ellipse cx="36" cy="51" rx="11" ry="15" fill="#0f172a" transform="rotate(-12 36 51)"/>'
+        + '<ellipse cx="64" cy="51" rx="11" ry="15" fill="#0f172a" transform="rotate(12 64 51)"/>'
+        + '<polygon points="30,48 42,50 40,55 31,53" fill="#ffffff"/><polygon points="70,48 58,50 60,55 69,53" fill="#ffffff"/>'
+        + '<path d="M50 18v68" stroke="#450a0a" stroke-width="1.4" opacity="0.45"/>',
+        '#7f1d1d', '#0f172a', '#f87171'
+      ),
+      'mvl:groot': svg3d(
+        '<defs><linearGradient id="grB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d97706"/><stop offset="50%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></linearGradient></defs>'
+        + '<path d="M27 36l-4-19 11 11 6-14 10 13 10-13 6 14 11-11-4 19v34c0 12-10 18-23 18s-23-6-23-18z" fill="url(#grB)" stroke="#451a03" stroke-width="1.8"/>'
+        + '<path d="M35 28v54M50 26v58M65 28v54" stroke="#451a03" stroke-width="1.8" opacity="0.5"/>'
+        + '<ellipse cx="71" cy="23" rx="8.5" ry="4" fill="#22c55e" transform="rotate(-30 71 23)"/>'
+        + '<ellipse cx="29" cy="26" rx="7.5" ry="3.5" fill="#4ade80" transform="rotate(28 29 26)"/>'
+        + '<circle cx="39" cy="54" r="6.2" fill="#0f172a"/><circle cx="61" cy="54" r="6.2" fill="#0f172a"/>'
+        + '<circle cx="37" cy="51.8" r="2.2" fill="#ffffff"/><circle cx="59" cy="51.8" r="2.2" fill="#ffffff"/>'
+        + '<circle cx="41" cy="56" r="0.9" fill="#ffffff"/><circle cx="63" cy="56" r="0.9" fill="#ffffff"/>'
+        + '<path d="M43 70q7 5 14 0" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>',
+        '#14532d', '#451a03', '#86efac'
+      ),
+
+      // ===== HARRY POTTER (REALISTIC 3D-MODELED PORTRAITS) =====
+      'hp:harry': svg3d(
+        '<defs><radialGradient id="hps" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#ffedd5"/><stop offset="65%" stop-color="#fdba74"/><stop offset="100%" stop-color="#c2410c"/></radialGradient></defs>'
+        + '<circle cx="50" cy="54" r="28" fill="url(#hps)"/>'
+        + '<path d="M21 48c0-20 14-31 29-31 16 0 29 10 29 31-6-9-13-14-20-12l-5-7-8 8-8-6-7 9z" fill="#0f172a"/>'
+        + '<path d="M56 31l-4 7h4l-5 8" stroke="#fde047" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '<circle cx="39" cy="55" r="9" fill="#ffffff" fill-opacity="0.18" stroke="#1e293b" stroke-width="3"/>'
+        + '<circle cx="61" cy="55" r="9" fill="#ffffff" fill-opacity="0.18" stroke="#1e293b" stroke-width="3"/>'
+        + '<line x1="48" y1="55" x2="52" y2="55" stroke="#1e293b" stroke-width="3"/>'
+        + '<circle cx="39" cy="55" r="3.4" fill="#059669"/><circle cx="61" cy="55" r="3.4" fill="#059669"/>'
+        + '<circle cx="38" cy="53.8" r="1.2" fill="#ffffff"/><circle cx="60" cy="53.8" r="1.2" fill="#ffffff"/>'
+        + '<path d="M43 70q7 5 14 0" stroke="#9a3412" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+        + '<rect x="26" y="79" width="48" height="12" rx="6" fill="#991b1b"/><rect x="36" y="79" width="8" height="12" fill="#facc15"/><rect x="56" y="79" width="8" height="12" fill="#facc15"/>',
+        '#991b1b', '#450a0a', '#fde047'
+      ),
+      'hp:hermione': svg3d(
+        '<defs><radialGradient id="hph" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#ffedd5"/><stop offset="65%" stop-color="#fdba74"/><stop offset="100%" stop-color="#c2410c"/></radialGradient></defs>'
+        + '<ellipse cx="50" cy="56" rx="35" ry="34" fill="#78350f"/><circle cx="50" cy="55" r="24" fill="url(#hph)"/>'
+        + '<path d="M24 52c4-18 14-26 26-26s22 8 26 26c-8-10-16-14-26-14s-18 4-26 14z" fill="#92400e"/>'
+        + '<circle cx="41" cy="55" r="3.4" fill="#451a03"/><circle cx="59" cy="55" r="3.4" fill="#451a03"/>'
+        + '<circle cx="40" cy="53.8" r="1.2" fill="#ffffff"/><circle cx="58" cy="53.8" r="1.2" fill="#ffffff"/>'
+        + '<path d="M42 67q8 6 16 0" stroke="#be123c" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+        + '<rect x="29" y="79" width="42" height="11" rx="5" fill="#991b1b"/><rect x="44" y="79" width="12" height="11" fill="#facc15"/>',
+        '#b45309', '#450a0a', '#fde68a'
+      ),
+      'hp:ron': svg3d(
+        '<defs><radialGradient id="hpr" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#ffedd5"/><stop offset="65%" stop-color="#fdba74"/><stop offset="100%" stop-color="#c2410c"/></radialGradient></defs>'
+        + '<circle cx="50" cy="55" r="27" fill="url(#hpr)"/>'
+        + '<path d="M22 50c2-20 13-30 28-30s26 10 28 30c-7-9-16-13-28-13s-21 4-28 13z" fill="#ea580c"/>'
+        + '<circle cx="40" cy="55" r="3.4" fill="#1e293b"/><circle cx="60" cy="55" r="3.4" fill="#1e293b"/>'
+        + '<circle cx="39" cy="53.8" r="1.2" fill="#ffffff"/><circle cx="59" cy="53.8" r="1.2" fill="#ffffff"/>'
+        + '<circle cx="34" cy="61" r="1.4" fill="#c2410c"/><circle cx="38" cy="63" r="1.4" fill="#c2410c"/><circle cx="62" cy="63" r="1.4" fill="#c2410c"/><circle cx="66" cy="61" r="1.4" fill="#c2410c"/>'
+        + '<path d="M43 70q7 5 14 0" stroke="#9a3412" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+        + '<rect x="28" y="80" width="44" height="11" rx="5" fill="#b91c1c"/><rect x="46" y="80" width="8" height="11" fill="#facc15"/>',
+        '#c2410c', '#450a0a', '#fed7aa'
+      ),
+      'hp:dumbledore': svg3d(
+        '<defs><linearGradient id="dmh" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient></defs>'
+        + '<polygon points="24,40 50,9 76,40" fill="url(#dmh)"/><rect x="18" y="36" width="64" height="8" rx="4" fill="#1d4ed8"/>'
+        + '<circle cx="46" cy="24" r="2.3" fill="#fde047"/><circle cx="56" cy="30" r="1.9" fill="#fde047"/>'
+        + '<circle cx="50" cy="56" r="24" fill="#fed7aa"/>'
+        + '<path d="M26 56c0 22 10 34 24 34s24-12 24-34c-6 10-14 14-24 14s-18-4-24-14z" fill="#f1f5f9"/>'
+        + '<path d="M34 54a7 5 0 0 0 12 0M54 54a7 5 0 0 0 12 0" stroke="#475569" stroke-width="2.5" fill="none"/>'
+        + '<circle cx="40" cy="53" r="2.8" fill="#0284c7"/><circle cx="60" cy="53" r="2.8" fill="#0284c7"/>',
+        '#312e81', '#0f172a', '#93c5fd'
+      ),
+      'hp:snape': svg3d(
+        '<path d="M20 46c0-20 13-30 30-30s30 10 30 30v36h-14v-16h-32v16h-14z" fill="#0f172a"/>'
+        + '<ellipse cx="50" cy="54" rx="21" ry="25" fill="#f1f5f9"/>'
+        + '<path d="M35 48l11 3M65 48l-11 3" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>'
+        + '<circle cx="41" cy="54" r="3" fill="#0f172a"/><circle cx="59" cy="54" r="3" fill="#0f172a"/>'
+        + '<path d="M43 68h14" stroke="#475569" stroke-width="2.6" stroke-linecap="round"/>'
+        + '<path d="M28 79l22 10 22-10v13h-44z" fill="#065f46"/>',
+        '#065f46', '#020617', '#34d399'
+      ),
+      'hp:draco': svg3d(
+        '<circle cx="50" cy="55" r="26" fill="#fef3c7"/>'
+        + '<path d="M23 49c2-20 13-30 27-30s25 10 27 30c-9-11-18-14-27-14s-18 3-27 14z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>'
+        + '<path d="M35 49l10 2M65 49l-10 2" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>'
+        + '<circle cx="40" cy="55" r="3.2" fill="#475569"/><circle cx="60" cy="55" r="3.2" fill="#475569"/>'
+        + '<path d="M43 69q7-3 14 0" stroke="#78716c" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+        + '<rect x="28" y="80" width="44" height="11" rx="5" fill="#047857"/><rect x="44" y="80" width="12" height="11" fill="#cbd5e1"/>',
+        '#047857', '#022c22', '#6ee7b7'
+      ),
+      'hp:hedwig': svg3d(
+        '<defs><radialGradient id="hdw" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></radialGradient></defs>'
+        + '<ellipse cx="50" cy="56" rx="30" ry="33" fill="url(#hdw)" stroke="#94a3b8" stroke-width="1.6"/>'
+        + '<path d="M26 36l14 6 10-8 10 8 14-6" stroke="#cbd5e1" stroke-width="2.5" fill="none"/>'
+        + '<circle cx="38" cy="50" r="9.5" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>'
+        + '<circle cx="62" cy="50" r="9.5" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>'
+        + '<circle cx="38" cy="50" r="4.5" fill="#0f172a"/><circle cx="62" cy="50" r="4.5" fill="#0f172a"/>'
+        + '<circle cx="36.5" cy="48.5" r="1.6" fill="#ffffff"/><circle cx="60.5" cy="48.5" r="1.6" fill="#ffffff"/>'
+        + '<polygon points="45,58 55,58 50,67" fill="#334155"/>'
+        + '<path d="M36 74h6M47 77h6M58 74h6" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>',
+        '#1e40af', '#020617', '#bae6fd'
+      ),
+      'hp:dobby': svg3d(
+        '<defs><radialGradient id="dbs" cx="40%" cy="32%" r="68%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="70%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs>'
+        + '<polygon points="7,44 30,44 26,58" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/>'
+        + '<polygon points="93,44 70,44 74,58" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/>'
+        + '<ellipse cx="50" cy="54" rx="24" ry="26" fill="url(#dbs)"/>'
+        + '<circle cx="40" cy="52" r="7.8" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>'
+        + '<circle cx="60" cy="52" r="7.8" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>'
+        + '<circle cx="40" cy="52" r="4.6" fill="#10b981"/><circle cx="60" cy="52" r="4.6" fill="#10b981"/>'
+        + '<circle cx="38.2" cy="50.2" r="1.8" fill="#ffffff"/><circle cx="58.2" cy="50.2" r="1.8" fill="#ffffff"/>'
+        + '<path d="M47 58l3 6 3-6" fill="#f59e0b"/>'
+        + '<path d="M41 70q9 5 18 0" stroke="#92400e" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+        '#b45309', '#451a03', '#fde68a'
+      )
+    };
+
+    const GENERAL_SUB_CATEGORIES = {
+      person: {
+        title: 'Person Avatars',
+        sub: 'Choose a 3D person style',
+        items: [
+          { id: 'gen:cool',  label: 'Cool' },
+          { id: 'gen:gamer', label: 'Gamer' },
+          { id: 'gen:royal', label: 'Royal' },
+          { id: 'gen:astro', label: 'Astro' },
+          { id: 'gen:ninja', label: 'Ninja' },
+          { id: 'gen:champ', label: 'Champ' }
+        ]
+      },
+      animal: {
+        title: 'Animal Avatars',
+        sub: 'Choose your favorite 3D animal',
+        items: [
+          { id: 'ani:lion',   label: 'Lion' },
+          { id: 'ani:tiger',  label: 'Tiger' },
+          { id: 'ani:wolf',   label: 'Wolf' },
+          { id: 'ani:panda',  label: 'Panda' },
+          { id: 'ani:fox',    label: 'Fox' },
+          { id: 'ani:eagle',  label: 'Eagle' },
+          { id: 'ani:shark',  label: 'Shark' },
+          { id: 'ani:dragon', label: 'Dragon' }
+        ]
+      },
+      emoji: {
+        title: 'Emoji Avatars',
+        sub: 'Choose a classic emoji icon',
+        items: [
+          { id: '🤟', label: 'Bingo' },
+          { id: '😎', label: 'Cool' },
+          { id: '👑', label: 'Crown' },
+          { id: '🔥', label: 'Fire' },
+          { id: '🎯', label: 'Target' },
+          { id: '⚡', label: 'Flash' },
+          { id: '🦁', label: 'Lion' },
+          { id: '🌟', label: 'Star' },
+          { id: '🎮', label: 'Gamer' },
+          { id: '🚀', label: 'Rocket' },
+          { id: '💎', label: 'Gem' },
+          { id: '🏆', label: 'Trophy' }
+        ]
+      }
+    };
+
+    const AVATAR_THEMES = {
+      marvel: [
+        { id: 'mvl:ironman',   label: 'Iron Man' },
+        { id: 'mvl:spiderman', label: 'Spider-Man' },
+        { id: 'mvl:captain',   label: 'Cap Shield' },
+        { id: 'mvl:thor',      label: 'Mjolnir' },
+        { id: 'mvl:hulk',      label: 'Hulk' },
+        { id: 'mvl:panther',   label: 'Panther' },
+        { id: 'mvl:deadpool',  label: 'Deadpool' },
+        { id: 'mvl:groot',     label: 'Groot' }
+      ],
+      harryPotter: [
+        { id: 'hp:harry',      label: 'Harry' },
+        { id: 'hp:hermione',   label: 'Hermione' },
+        { id: 'hp:ron',        label: 'Ron' },
+        { id: 'hp:dumbledore', label: 'Dumbledore' },
+        { id: 'hp:snape',      label: 'Snape' },
+        { id: 'hp:draco',      label: 'Draco' },
+        { id: 'hp:hedwig',     label: 'Hedwig' },
+        { id: 'hp:dobby',      label: 'Dobby' }
+      ]
+    };
+
 
 
       var PROFILE_COLORS = [
@@ -2560,18 +3528,15 @@
 
       var fbSyncTimer = null;
       function buildCurrentBadges() {
-        var u = appState.user || {};
-        var totalWins = (u.winsFriends || 0) + (u.winsBot || 0);
-        var pts = Number(u.points || 0);
-        var badges = [];
-        if (pts >= 50) badges.push("🔥 50+ Pts");
-        else if (pts >= 25) badges.push("🔥 25+ Pts");
-        if (totalWins >= 50) badges.push("🏆 50 Wins");
-        else if (totalWins >= 10) badges.push("🎯 10 Wins");
-        else if (totalWins >= 1) badges.push("🎯 First Victory");
-        if ((u.winsBot || 0) >= 5) badges.push("🤖 Bot Slayer");
-        if (!badges.length) badges.push("🎯 Competitor");
-        return badges;
+        var disp = Array.isArray(appState && appState.displayedAchievements) ? appState.displayedAchievements : [];
+        if (disp.length && typeof generateInfiniteAchievements === "function") {
+          var res = generateInfiniteAchievements();
+          var picked = res.items
+            .filter(function (a) { return a.done && disp.indexOf(a.key) !== -1; })
+            .map(function (a) { return a.icon + " " + a.title; });
+          if (picked.length) return picked;
+        }
+        return [];
       }
 
       async function savePlayerToFirebase() {
@@ -2636,11 +3601,23 @@
                   matches: Number(d.matches || d.wins || 0),
                   color: d.profileColor || "#2563EB",
                   profileColor: d.profileColor || "#2563EB",
+                  updatedAt: d.updatedAt || 0,
+                  online: Boolean(d.updatedAt && (Date.now() - Number(d.updatedAt)) < 5 * 60 * 1000),
                   badges: Array.isArray(d.badges) ? d.badges : []
                 };
               });
-            WORLD_PLAYERS = allPlayers;
-            DIRECTORY_PLAYERS = allPlayers;
+            var dedupMap = {};
+            allPlayers.forEach(function (pl) {
+              var k = String(pl.name || "").trim().toLowerCase();
+              if (!k) return;
+              var prev = dedupMap[k];
+              if (!prev || pl.pts > prev.pts || (pl.pts === prev.pts && (pl.updatedAt || 0) > (prev.updatedAt || 0))) {
+                dedupMap[k] = pl;
+              }
+            });
+            var dedupList = Object.keys(dedupMap).map(function (k) { return dedupMap[k]; });
+            WORLD_PLAYERS = dedupList;
+            DIRECTORY_PLAYERS = dedupList;
           }
           if (lbl) lbl.textContent = "GLOBAL STANDING • LIVE";
           renderWorldRankPage();
@@ -2731,9 +3708,13 @@
             sound: true,
             vibration: true,
             confetti: true,
-            highlightLastMove: true
+            highlightLastMove: true,
+            friendsOrder: "default"
           },
-          friends: [],
+          friends: [{ code: "BOT-0001", username: "SOS Bot", profileColor: "#4f46e5", isBot: true, online: true }],
+          bestFriends: [],
+          friendAliases: {},
+          displayedAchievements: [],
           sentFriendReqs: [],
           incomingRequests: []
         };
@@ -2746,10 +3727,17 @@
           if (!raw) return defaultState();
           var parsed = JSON.parse(raw);
           var base = defaultState();
+          var frList = Array.isArray(parsed.friends) ? parsed.friends : base.friends;
+          if (!frList.some(function (f) { return f && (f.code === "BOT-0001" || f.isBot); })) {
+            frList.unshift({ code: "BOT-0001", username: "SOS Bot", profileColor: "#4f46e5", isBot: true, online: true });
+          }
           return {
             user: Object.assign(base.user, parsed.user || {}),
             settings: Object.assign(base.settings, parsed.settings || {}),
-            friends: Array.isArray(parsed.friends) ? parsed.friends : base.friends,
+            friends: frList,
+            bestFriends: Array.isArray(parsed.bestFriends) ? parsed.bestFriends : (Array.isArray(parsed.starredFriends) ? parsed.starredFriends : []),
+            friendAliases: (parsed.friendAliases && typeof parsed.friendAliases === "object") ? parsed.friendAliases : {},
+            displayedAchievements: Array.isArray(parsed.displayedAchievements) ? parsed.displayedAchievements : [],
             sentFriendReqs: Array.isArray(parsed.sentFriendReqs) ? parsed.sentFriendReqs : [],
             incomingRequests: Array.isArray(parsed.incomingRequests) ? parsed.incomingRequests : base.incomingRequests
           };
@@ -2772,7 +3760,7 @@
       var botSize = 8;
       var passSize = 8;
       var epMode = "profile";
-      var achFilter = "all";
+      var achFilter = "achieved";
       var activeOtherPlayer = null;
       var pendingPlayTarget = null;
       var selectedPlayReqSize = 8;
@@ -2875,18 +3863,31 @@
         }
       }
 
+      function resolveBingoAvatarSrc(avatarVal) {
+        if (!avatarVal || typeof avatarVal !== "string") return "";
+        if (avatarVal.indexOf("data:image/") === 0) return avatarVal;
+        if (typeof AVATAR_PORTRAIT_MAP !== "undefined" && AVATAR_PORTRAIT_MAP[avatarVal]) return AVATAR_PORTRAIT_MAP[avatarVal];
+        return "";
+      }
+
       function renderAvatarInto(el, sizeFallback) {
         if (!el) return;
         var u = appState.user;
         var em = u.avatarEmoji || "";
-        var mvl = em ? getMarvelSvgById(em) : "";
-        el.style.background = u.profileColor || "#9333EA";
-        if (mvl) {
+        var imgSrc = resolveBingoAvatarSrc(em);
+        var mvl = (!imgSrc && em) ? getMarvelSvgById(em) : "";
+        el.style.background = u.profileColor || "#4f46e5";
+        el.style.overflow = "hidden";
+        if (imgSrc) {
+          el.innerHTML = '<img src="' + imgSrc + '" alt="Avatar" />';
+        } else if (mvl) {
           el.innerHTML = mvl;
         } else if (em) {
+          el.innerHTML = "";
           el.textContent = em;
           if (sizeFallback) el.style.fontSize = sizeFallback;
         } else {
+          el.innerHTML = "";
           el.textContent = (u.username || "P").charAt(0).toUpperCase();
         }
       }
@@ -3048,6 +4049,28 @@
         });
       }
 
+      function isBestFriend(code) {
+        return Array.isArray(appState.bestFriends) && appState.bestFriends.indexOf(code) !== -1;
+      }
+
+      function getFriendAlias(code) {
+        if (!appState.friendAliases || typeof appState.friendAliases !== "object") return "";
+        return String(appState.friendAliases[code] || "").trim();
+      }
+
+      function getFriendDisplayName(code, fallbackName) {
+        var alias = getFriendAlias(code);
+        return alias || fallbackName || "Player";
+      }
+
+      function isFriendOnline(f) {
+        if (!f) return false;
+        if (f.isBot || f.code === "BOT-0001") return f.online !== false;
+        if (typeof f.online === "boolean") return f.online;
+        if (f.updatedAt && (Date.now() - Number(f.updatedAt)) < 5 * 60 * 1000) return true;
+        return false;
+      }
+
       function renderMyFriends() {
         var wrap = $("myFriendsList");
         if (!wrap) return;
@@ -3057,30 +4080,102 @@
           wrap.innerHTML = '<div class="muted-empty">No friends yet. Search above to add!</div>';
           return;
         }
-        appState.friends.forEach(function (f) {
+        var fqInp = $("inputSearchMyFriends");
+        var fq = fqInp ? fqInp.value.trim().toLowerCase() : "";
+        var orderMode = (appState.settings && appState.settings.friendsOrder) || "default";
+        var filteredFriends = appState.friends.filter(function (f) {
+          if (!fq) return true;
+          var dName = getFriendDisplayName(f.code, f.username).toLowerCase();
+          var orig = String(f.username || "").toLowerCase();
+          var cd = String(f.code || "").toLowerCase();
+          return dName.indexOf(fq) !== -1 || orig.indexOf(fq) !== -1 || cd.indexOf(fq) !== -1;
+        });
+        if (!filteredFriends.length) {
+          wrap.innerHTML = '<div class="muted-empty">No matching friends found.</div>';
+          return;
+        }
+        var sorted = filteredFriends.slice().sort(function (a, b) {
+          var aBot = Boolean(a.isBot || a.code === "BOT-0001");
+          var bBot = Boolean(b.isBot || b.code === "BOT-0001");
+          if (orderMode === "rank") {
+            if (aBot !== bBot) return aBot ? 1 : -1;
+            var aRank = aBot ? 999999 : getWorldRankForCode(a.code, a.pts || 0);
+            var bRank = bBot ? 999999 : getWorldRankForCode(b.code, b.pts || 0);
+            if (aRank !== bRank) return aRank - bRank;
+            return getFriendDisplayName(a.code, a.username).localeCompare(getFriendDisplayName(b.code, b.username));
+          }
+          var aOn = isFriendOnline(a) ? 1 : 0;
+          var bOn = isFriendOnline(b) ? 1 : 0;
+          if (aOn !== bOn) return bOn - aOn;
+          var aBf = isBestFriend(a.code) ? 1 : 0;
+          var bBf = isBestFriend(b.code) ? 1 : 0;
+          if (aBf !== bBf) return bBf - aBf;
+          return getFriendDisplayName(a.code, a.username).localeCompare(getFriendDisplayName(b.code, b.username));
+        });
+        sorted.forEach(function (f) {
+          var online = isFriendOnline(f);
+          var best = isBestFriend(f.code);
+          var dispName = getFriendDisplayName(f.code, f.username);
+          var hasAlias = Boolean(getFriendAlias(f.code));
           var cdLeft = Math.ceil(((requestCooldownUntil[f.code] || 0) - Date.now()) / 1000);
+          var isBotFriend = Boolean(f.isBot || f.code === "BOT-0001");
+          var friendRankTag = (!isBotFriend && orderMode === "rank") ? (' <span class="count-pill" style="font-size:10px;padding:1px 6px;">#' + getWorldRankForCode(f.code, f.pts || 0) + '</span>') : '';
           var row = document.createElement("div");
           row.className = "player-row";
           row.innerHTML =
             '<div class="player-row-left" style="cursor:pointer;">' +
-              '<div class="player-avatar-sm" style="background:' + (f.profileColor || "#2563EB") + '">' + escapeHtml(f.username.charAt(0).toUpperCase()) + '<span class="online-dot"></span></div>' +
-              '<div class="player-meta"><div class="player-name">' + escapeHtml(f.username) + '</div><div class="player-code">' + escapeHtml(f.code) + ' • Online</div></div>' +
+              '<div class="player-avatar-sm" style="background:' + (f.profileColor || "#4f46e5") + '">' +
+                (isBotFriend ? '🤖' : escapeHtml(dispName.charAt(0).toUpperCase())) +
+                '<span class="online-dot' + (online ? '' : ' offline') + '"></span>' +
+              '</div>' +
+              '<div class="player-meta">' +
+                '<div class="player-name">' +
+                  escapeHtml(dispName) +
+                  friendRankTag +
+                  (best ? '<span class="best-friend-pill">💛 Best Friend</span>' : '') +
+                  (isBotFriend ? ' <span class="status-pill-inline ' + (online ? 'online' : 'offline') + ' bot-toggle-pill" title="Tap to toggle Bot Online/Offline">' + (online ? '● Online' : '○ Offline') + '</span>' : '') +
+                '</div>' +
+                '<div class="player-code">' + (hasAlias ? escapeHtml(f.username) + ' • ' : '') + escapeHtml(f.code) + ' • ' + (online ? 'Online' : 'Offline') + '</div>' +
+              '</div>' +
             '</div>';
+          var botToggle = row.querySelector(".bot-toggle-pill");
+          if (botToggle) {
+            botToggle.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              f.online = !online;
+              saveState();
+              renderMyFriends();
+              showToast(dispName + " is now " + (f.online ? "Online" : "Offline"));
+            });
+          }
           var left = row.querySelector(".player-row-left");
           if (left) left.addEventListener("click", function () { openOtherProfile(buildOtherProfileData(f)); });
           var act = document.createElement("div");
           act.className = "player-actions";
+
           var pBtn = document.createElement("button");
           pBtn.type = "button";
-          pBtn.className = "btn btn-primary btn-sm";
-          pBtn.textContent = cdLeft > 0 ? "Wait " + cdLeft + "s" : "Play";
-          pBtn.disabled = cdLeft > 0;
-          pBtn.addEventListener("click", function () {
-            pendingPlayTarget = f;
-            setText("playReqTargetText", "Challenge " + f.username + " — select grid size:");
-            var m = $("modalPlayRequest");
-            if (m) m.classList.remove("hidden");
-          });
+          if (!online) {
+            pBtn.className = "btn btn-sm btn-offline-disabled";
+            pBtn.textContent = "Offline";
+            pBtn.disabled = true;
+            pBtn.title = "Request sending is only enabled when friend is online";
+          } else {
+            pBtn.className = "btn btn-primary btn-sm";
+            pBtn.textContent = cdLeft > 0 ? "Wait " + cdLeft + "s" : "Play";
+            pBtn.disabled = cdLeft > 0;
+            pBtn.addEventListener("click", function () {
+              if (!isFriendOnline(f)) {
+                showToast(f.username + " is offline.");
+                renderMyFriends();
+                return;
+              }
+              pendingPlayTarget = f;
+              setText("playReqTargetText", "Challenge " + f.username + " — select grid size:");
+              var m = $("modalPlayRequest");
+              if (m) m.classList.remove("hidden");
+            });
+          }
           act.appendChild(pBtn);
           row.appendChild(act);
           wrap.appendChild(row);
@@ -3388,11 +4483,41 @@
         if (wm) wm.classList.add("hidden");
       }
 
+      var TURN_LIMIT_SEC = 60;
+      var WARN_LIMIT_SEC = 30;
+      var passTurnTimerEnabled = false;
+
+      function isTurnTimerEnabledForCurrentMatch() {
+        if (game.mode === "online") return true;
+        if (game.mode === "pass") return Boolean(passTurnTimerEnabled);
+        return false;
+      }
+
       function updateTurnTimerUI() {
         var activePlayer = game.turn;
         var ring1 = $("timerRing1"), ring2 = $("timerRing2");
         var c1 = $("scoreCard1"), c2 = $("scoreCard2");
-        var maxSec = 20;
+        var timerOn = isTurnTimerEnabledForCurrentMatch();
+        var tagEl = $(activePlayer === 1 ? "p1TurnTag" : "p2TurnTag");
+        var otherTag = $(activePlayer === 1 ? "p2TurnTag" : "p1TurnTag");
+
+        if (!timerOn) {
+          if (ring1) ring1.style.setProperty("--timer-pct", "0");
+          if (ring2) ring2.style.setProperty("--timer-pct", "0");
+          if (c1) c1.classList.remove("timer-warning");
+          if (c2) c2.classList.remove("timer-warning");
+          if (tagEl && game.active) {
+            tagEl.textContent = game.mode === "pass" ? "Your Turn" : (activePlayer === 1 ? "Your Turn" : "Thinking");
+            tagEl.style.color = "";
+          }
+          if (otherTag) {
+            otherTag.textContent = "Waiting";
+            otherTag.style.color = "";
+          }
+          return;
+        }
+
+        var maxSec = turnPhase === "warning" ? WARN_LIMIT_SEC : TURN_LIMIT_SEC;
         var pctRemain = Math.max(0, Math.min(100, (turnSecondsLeft / maxSec) * 100));
 
         if (ring1) ring1.style.setProperty("--timer-pct", activePlayer === 1 ? String(pctRemain) : "0");
@@ -3403,7 +4528,6 @@
         if (otherCard) otherCard.classList.remove("timer-warning");
         if (activeCard) activeCard.classList.toggle("timer-warning", turnPhase === "warning");
 
-        var tagEl = $(activePlayer === 1 ? "p1TurnTag" : "p2TurnTag");
         if (tagEl && game.active) {
           if (turnPhase === "warning") {
             tagEl.textContent = "Warn: " + Math.ceil(turnSecondsLeft) + "s";
@@ -3414,7 +4538,6 @@
             tagEl.style.color = "";
           }
         }
-        var otherTag = $(activePlayer === 1 ? "p2TurnTag" : "p1TurnTag");
         if (otherTag) {
           otherTag.textContent = "Waiting";
           otherTag.style.color = "";
@@ -3424,8 +4547,12 @@
       function startTurnTimer() {
         stopTurnTimer();
         if (!game.active) return;
+        if (!isTurnTimerEnabledForCurrentMatch()) {
+          updateTurnTimerUI();
+          return;
+        }
         turnPhase = "normal";
-        turnSecondsLeft = 20;
+        turnSecondsLeft = TURN_LIMIT_SEC;
         updateTurnTimerUI();
 
         turnTimerInterval = setInterval(function () {
@@ -3434,7 +4561,7 @@
           if (turnSecondsLeft <= 0) {
             if (turnPhase === "normal") {
               turnPhase = "warning";
-              turnSecondsLeft = 20;
+              turnSecondsLeft = WARN_LIMIT_SEC;
               playTone(320, 0.18, "sawtooth", 0.08);
               vibrateDevice([40, 40, 40]);
               var wm = $("modalTurnWarning");
@@ -3596,9 +4723,12 @@
           while (tr.val >= getInfiniteTierTarget(tr.base, tier)) {
             var doneTarget = getInfiniteTierTarget(tr.base, tier);
             items.push({
+              key: tr.id + "_" + tier,
+              trackId: tr.id,
               icon: tr.icon,
               title: tr.name + " " + tier,
               tier: tier,
+              xpReward: getAchievementXpForTier(tier),
               desc: "Reach " + doneTarget + " " + tr.unit,
               val: doneTarget,
               target: doneTarget,
@@ -3608,12 +4738,14 @@
             tier++;
             if (tier > 200) break;
           }
-          // Always generate the next active tier + 1 upcoming preview tier (infinite loop as player progresses)
           var nextTarget = getInfiniteTierTarget(tr.base, tier);
           items.push({
+            key: tr.id + "_" + tier,
+            trackId: tr.id,
             icon: tr.icon,
             title: tr.name + " " + tier,
             tier: tier,
+            xpReward: getAchievementXpForTier(tier),
             desc: "Reach " + nextTarget + " " + tr.unit,
             val: tr.val,
             target: nextTarget,
@@ -3621,18 +4753,42 @@
           });
         });
 
-        return { items: items, totalUnlocked: totalUnlocked };
+        var achXpTotal = 0;
+        items.forEach(function (it) { if (it.done) achXpTotal += (it.xpReward || 0); });
+        return { items: items, totalUnlocked: totalUnlocked, achXpTotal: achXpTotal };
+      }
+
+      function getAchievementXpForTier(tier) {
+        if (tier <= 1) return 2;
+        if (tier === 2) return 1.5;
+        if (tier === 3) return 1;
+        return 0.5;
+      }
+
+      function getRealisticAchievementSvg(trackId, done) {
+        var palettes = {
+          wins:    { c1: "#fde047", c2: "#d97706", rim: "#fef08a", inner: '<path d="M16 14h16v6c0 4.5-3.5 8-8 8s-8-3.5-8-8v-6z" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/><path d="M16 16h-3.5c0 4 1.5 6.5 3.5 7M32 16h3.5c0 4-1.5 6.5-3.5 7" fill="none" stroke="#fffbeb" stroke-width="2" stroke-linecap="round"/><path d="M24 28v5M19 34h10" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round"/>' },
+          points:  { c1: "#fb923c", c2: "#dc2626", rim: "#fed7aa", inner: '<path d="M24 11c3.5 5 8 8.5 8 14.5a8 8 0 1 1-16 0c0-3 1.5-5.8 3.5-8 0 2.2 1.2 3.5 2.5 3.5-1-3.5.2-7.2 2-10z" fill="#fff7ed" stroke="#9a3412" stroke-width="1.4"/><path d="M24 22c2 2.2 3.5 4 3.5 6.5a3.5 3.5 0 1 1-7 0c0-2.5 1.5-4.3 3.5-6.5z" fill="#fde047"/>' },
+          matches: { c1: "#60a5fa", c2: "#2563eb", rim: "#bfdbfe", inner: '<path d="M24 11l11 4.5v8.5c0 6.5-4.5 11.5-11 14-6.5-2.5-11-7.5-11-14v-8.5L24 11z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/><path d="M19 20l10 10M29 20L19 30" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>' },
+          friends: { c1: "#34d399", c2: "#059669", rim: "#a7f3d0", inner: '<circle cx="19" cy="20" r="4" fill="#ecfdf5"/><circle cx="29" cy="20" r="4" fill="#ecfdf5"/><path d="M12.5 32c.8-4.2 3.5-6.5 6.5-6.5s5.7 2.3 6.5 6.5M22.5 32c.8-4.2 3.5-6.5 6.5-6.5s5.7 2.3 6.5 6.5" fill="none" stroke="#ecfdf5" stroke-width="2.4" stroke-linecap="round"/>' },
+          botwins: { c1: "#a78bfa", c2: "#6d28d9", rim: "#ddd6fe", inner: '<rect x="14" y="17" width="20" height="15" rx="4.5" fill="#f5f3ff" stroke="#4c1d95" stroke-width="1.5"/><path d="M24 12v5" stroke="#f5f3ff" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="11.5" r="2" fill="#fde047"/><circle cx="20" cy="24" r="2.2" fill="#6d28d9"/><circle cx="28" cy="24" r="2.2" fill="#6d28d9"/><path d="M20 28.5h8" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/>' },
+          draws:   { c1: "#38bdf8", c2: "#0284c7", rim: "#bae6fd", inner: '<path d="M24 13v20M16 18h16M18 33h12" stroke="#f0f9ff" stroke-width="2.3" stroke-linecap="round"/><path d="M16 18l-3.5 7h7L16 18zM32 18l-3.5 7h7L32 18z" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.3"/>' }
+        };
+        var p = palettes[trackId] || palettes.wins;
+        var uid = "ag_" + trackId + "_" + (done ? "1" : "0");
+        var op = done ? "1" : "0.52";
+        return '<svg viewBox="0 0 48 48" style="opacity:' + op + ';"><defs><linearGradient id="' + uid + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="' + p.c1 + '"/><stop offset="100%" stop-color="' + p.c2 + '"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#' + uid + ')" stroke="' + p.rim + '" stroke-width="2"/><ellipse cx="24" cy="10" rx="16" ry="6" fill="#ffffff" opacity="0.22"/>' + p.inner + '</svg>';
       }
 
       function getXpLevelInfo(totalXp) {
         var xp = Math.max(0, round1(totalXp || 0));
         var level = 1;
-        var needed = 100;
+        var needed = 50;
         var rem = xp;
         while (rem >= needed) {
           rem = round1(rem - needed);
           level++;
-          needed = Math.max(20, Math.round(needed * 0.85));
+          needed = Math.round(needed * 1.35);
         }
         var titles = ["Rookie", "Challenger", "Contender", "Master", "Grandmaster", "Legend", "Immortal"];
         var title = titles[Math.min(level - 1, titles.length - 1)];
@@ -3647,38 +4803,56 @@
         setText("achSummarySub", res.totalUnlocked + " Achievements completed • Keep playing to unlock more!");
 
         var filtered = res.items.filter(function (a) {
-          if (achFilter === "unlocked") return a.done;
           if (achFilter === "active") return !a.done;
-          return true;
+          return a.done;
         });
 
-        // Sort: In Progress first in "all" so user sees active goals right away, then Unlocked
-        if (achFilter === "all") {
-          filtered.sort(function (a, b) {
-            if (a.done !== b.done) return a.done ? 1 : -1;
-            return b.tier - a.tier;
-          });
-        }
+        filtered.sort(function (a, b) { return b.tier - a.tier; });
 
         var wrap = $("achievementsList");
         if (!wrap) return;
         wrap.innerHTML = "";
         if (!filtered.length) {
-          wrap.innerHTML = '<div class="muted-empty">Play matches to unlock your first achievements!</div>';
+          wrap.innerHTML = achFilter === "active"
+            ? '<div class="muted-empty">All current tiers completed!</div>'
+            : '<div class="muted-empty">No achieved achievements yet. Check In Progress!</div>';
           return;
         }
+        var dispList = Array.isArray(appState.displayedAchievements) ? appState.displayedAchievements : [];
         filtered.forEach(function (a) {
           var pct = Math.min(100, Math.round((a.val / a.target) * 100));
+          var isDisplayed = dispList.indexOf(a.key) !== -1;
           var row = document.createElement("div");
           row.className = "ach-row" + (a.done ? " unlocked" : "");
           row.innerHTML =
-            '<div class="ach-icon">' + a.icon + '</div>' +
+            '<div class="ach-realistic-icon">' + getRealisticAchievementSvg(a.trackId, a.done) + '</div>' +
             '<div style="flex:1;min-width:0;">' +
-              '<div style="font-size:13px;font-weight:800;display:flex;align-items:center;">' + escapeHtml(a.title) + '<span class="ach-tier-badge">Tier ' + a.tier + '</span></div>' +
+              '<div style="font-size:13px;font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:3px;">' +
+                escapeHtml(a.title) +
+                '<span class="ach-tier-badge">Tier ' + a.tier + '</span>' +
+                '<span class="ach-xp-pill">+' + (a.xpReward || 1) + ' XP</span>' +
+              '</div>' +
               '<div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">' + escapeHtml(a.desc) + '</div>' +
               '<div class="ach-item-bar-track"><div class="ach-item-bar-fill" style="width:' + pct + '%;"></div></div>' +
+              (a.done ? '<button type="button" class="ach-display-btn' + (isDisplayed ? ' active' : '') + '">' + (isDisplayed ? '✓ Displayed' : 'Display this') + '</button>' : '') +
             '</div>' +
             '<span class="count-pill" style="background:' + (a.done ? 'rgba(16,185,129,0.2)' : 'var(--surface)') + ';color:' + (a.done ? '#047857' : 'var(--text-muted)') + ';">' + (a.done ? '✓ Done' : pct + '%') + '</span>';
+          var dBtn = row.querySelector(".ach-display-btn");
+          if (dBtn) {
+            dBtn.addEventListener("click", function () {
+              if (!Array.isArray(appState.displayedAchievements)) appState.displayedAchievements = [];
+              var idx = appState.displayedAchievements.indexOf(a.key);
+              if (idx === -1) {
+                appState.displayedAchievements.push(a.key);
+                showToast("Displaying: " + a.title);
+              } else {
+                appState.displayedAchievements.splice(idx, 1);
+                showToast("Hidden from display: " + a.title);
+              }
+              saveState();
+              renderAchievementsPage();
+            });
+          }
           wrap.appendChild(row);
         });
       }
@@ -3731,7 +4905,8 @@
       }
 
       function openYourLevel() {
-        var lvlInfo = getXpLevelInfo(appState.user.xp || 0);
+        var achSummary = generateInfiniteAchievements();
+        var lvlInfo = getXpLevelInfo((appState.user.xp || 0) + (achSummary.achXpTotal || 0));
         setText("ylTitle", "Level " + lvlInfo.level + " • " + lvlInfo.title);
         setText("ylTotalXp", formatNum(lvlInfo.xp) + " XP");
         setText("ylNextNeed", formatNum(round1(lvlInfo.needed - lvlInfo.rem)) + " XP to Lvl " + (lvlInfo.level + 1));
@@ -3744,7 +4919,7 @@
           var titles = ["Rookie", "Challenger", "Contender", "Master", "Grandmaster", "Legend", "Immortal"];
           listWrap.innerHTML = "";
           var totalNeeded = 0;
-          var need = 100;
+          var need = 50;
           for (var i = 0; i < titles.length; i++) {
             var isCur = lvlInfo.level === (i + 1);
             var row = document.createElement("div");
@@ -3752,7 +4927,7 @@
             row.innerHTML = '<span><strong>Level ' + (i + 1) + '</strong> • ' + titles[i] + '</span><span style="color:var(--accent);font-weight:800;">' + totalNeeded + '+ XP</span>';
             listWrap.appendChild(row);
             totalNeeded += need;
-            need = Math.max(20, Math.round(need * 0.85));
+            need = Math.round(need * 1.35);
           }
         }
 
@@ -3803,9 +4978,32 @@
           av.textContent = player.name.charAt(0).toUpperCase();
           av.style.background = player.color || "#9333EA";
         }
-        setText("opName", player.name);
+        var aliasName = getFriendAlias(player.code);
+        var isBf = isBestFriend(player.code);
+        var opNameEl = $("opName");
+        if (opNameEl) {
+          opNameEl.innerHTML = escapeHtml(aliasName || player.name) + (isBf ? ' <span class="best-friend-pill">💛 Best Friend</span>' : '');
+        }
+        var realSub = $("opRealNameSub");
+        if (realSub) {
+          if (aliasName && aliasName !== player.name) {
+            realSub.textContent = "Original: " + player.name;
+            realSub.classList.remove("hidden");
+          } else {
+            realSub.classList.add("hidden");
+          }
+        }
         setText("opCode", player.code);
-        setText("opRankPill", "Rank #" + getWorldRankForCode(player.code, player.pts));
+        var isBotPlayer = Boolean(player.isBot || player.code === "BOT-0001");
+        var opRankEl = $("opRankPill");
+        if (opRankEl) {
+          if (isBotPlayer) {
+            opRankEl.classList.add("hidden");
+          } else {
+            opRankEl.textContent = "Rank #" + getWorldRankForCode(player.code, player.pts);
+            opRankEl.classList.remove("hidden");
+          }
+        }
         setText("opPointsVal", formatNum(player.pts || 0));
         setText("opWinsVal", player.wins || 0);
         setText("opMatchesVal", player.matches || player.wins || 0);
@@ -3973,41 +5171,69 @@
           });
         }
 
-        var catWrap = $("profileAvatarCategories");
-        if (catWrap) {
+        var activeBavTab = "general";
+        function renderBingoAvatarPicker(tabName) {
+          activeBavTab = tabName || "general";
+          var tabBtns = document.querySelectorAll("[data-bav-tab]");
+          for (var ti = 0; ti < tabBtns.length; ti++) {
+            tabBtns[ti].classList.toggle("active", tabBtns[ti].getAttribute("data-bav-tab") === activeBavTab);
+          }
+          var catWrap = $("profileAvatarCategories");
+          if (!catWrap) return;
           catWrap.innerHTML = "";
-          PROFILE_LOGO_CATEGORIES.forEach(function (cat) {
+
+          var sections = [];
+          if (activeBavTab === "general") {
+            sections = [
+              { title: GENERAL_SUB_CATEGORIES.person.title, items: GENERAL_SUB_CATEGORIES.person.items },
+              { title: GENERAL_SUB_CATEGORIES.animal.title, items: GENERAL_SUB_CATEGORIES.animal.items },
+              { title: GENERAL_SUB_CATEGORIES.emoji.title, items: GENERAL_SUB_CATEGORIES.emoji.items }
+            ];
+          } else if (activeBavTab === "marvel") {
+            sections = [{ title: "Marvel Heroes", items: AVATAR_THEMES.marvel }];
+          } else {
+            sections = [{ title: "Harry Potter", items: AVATAR_THEMES.harryPotter }];
+          }
+
+          sections.forEach(function (sec) {
             var lbl = document.createElement("div");
             lbl.className = "avatar-cat-label";
-            lbl.textContent = cat.title;
+            lbl.textContent = sec.title;
             catWrap.appendChild(lbl);
 
             var grid = document.createElement("div");
-            grid.className = cat.isMarvel ? "marvel-grid" : "avatar-grid";
-            cat.logos.forEach(function (item) {
-              var id = cat.isMarvel ? item.id : item;
+            grid.className = "bingo-avatar-grid";
+            sec.items.forEach(function (item) {
+              var id = item.id;
+              var src = resolveBingoAvatarSrc(id);
               var btn = document.createElement("button");
               btn.type = "button";
-              btn.className = (cat.isMarvel ? "marvel-opt-btn" : "avatar-opt-btn") + (u.avatarEmoji === id ? " selected" : "");
-              if (cat.isMarvel) {
-                btn.innerHTML = item.svg + '<span class="marvel-opt-name">' + escapeHtml(item.name) + '</span>';
+              btn.className = "bingo-avatar-tile" + (u.avatarEmoji === id ? " selected" : "");
+              if (src) {
+                btn.innerHTML = '<img src="' + src + '" alt="' + escapeHtml(item.label) + '" /><span class="av-lbl">' + escapeHtml(item.label) + '</span>';
               } else {
-                btn.textContent = item;
+                btn.innerHTML = '<span class="av-emoji">' + escapeHtml(id) + '</span><span class="av-lbl">' + escapeHtml(item.label) + '</span>';
               }
               btn.addEventListener("click", function () {
                 u.avatarEmoji = id;
                 saveState();
                 renderUserUI();
                 renderAvatarInto($("epHeroAvatar"), "16px");
-                var all = catWrap.querySelectorAll("button");
-                for (var i = 0; i < all.length; i++) all[i].classList.remove("selected");
-                btn.classList.add("selected");
+                renderBingoAvatarPicker(activeBavTab);
               });
               grid.appendChild(btn);
             });
             catWrap.appendChild(grid);
           });
         }
+
+        var bavTabBtns = document.querySelectorAll("[data-bav-tab]");
+        for (var bi = 0; bi < bavTabBtns.length; bi++) {
+          (function (tb) {
+            tb.onclick = function () { renderBingoAvatarPicker(tb.getAttribute("data-bav-tab")); };
+          })(bavTabBtns[bi]);
+        }
+        renderBingoAvatarPicker(activeBavTab);
 
         setEpMode("profile");
         showPage("pageEditProfile");
@@ -4175,25 +5401,29 @@
             if (m) m.classList.add("hidden");
             if (pendingPlayTarget) {
               var target = pendingPlayTarget;
+              if (!isFriendOnline(target)) {
+                showToast(target.username + " is offline. Requests can only be sent when online.");
+                renderMyFriends();
+                return;
+              }
               var sz = selectedPlayReqSize || 8;
-              setRequestCooldown(target.code, 10);
+              setRequestCooldown(target.code, 30);
               renderMyFriends();
+              var isBotTarget = Boolean(target.isBot || target.code === "BOT-0001");
               var isMutual = bannerAction !== null;
-              if (isMutual) {
+              if (isBotTarget) {
+                showToast(target.username + " auto-accepted your request!");
+                setTimeout(function () {
+                  if (isFriendOnline(target)) {
+                    startMatchWithLoading("online", sz, appState.user.username, target.username, target, "SOS Bot Auto-Accepted!");
+                  }
+                }, 450);
+              } else if (isMutual) {
                 hideBanner();
                 showToast("Both sent request! Starting match...");
                 startMatchWithLoading("online", sz, appState.user.username, target.username, target, "Mutual Match Found!");
               } else {
-                showToast("Play request sent to " + target.username + " (" + sz + "×" + sz + ")");
-                showBanner({
-                  icon: "🎮",
-                  title: target.username + " accepted your request!",
-                  sub: "SOS " + sz + "×" + sz + " Match • Tap to join",
-                  acceptLabel: "Start",
-                  onAccept: function () {
-                    startMatchWithLoading("online", sz, appState.user.username, target.username, target, "Connecting Match...");
-                  }
-                });
+                showToast("Play request sent to " + target.username + " (" + sz + "×" + sz + ") • 30s cooldown");
               }
             }
           });
@@ -4355,11 +5585,33 @@
             setEpMode(epMode === "password" ? "profile" : "password");
           });
           onClick("btnEpCopyCode", function () { copyText(appState.user.code); });
-          onClick("btnSavePlayerName", function () {
+          onClick("btnSavePlayerName", async function () {
             var inp = $("inputCustomName");
+            var err = $("epNameError");
+            var btn = $("btnSavePlayerName");
             var val = inp ? inp.value.trim() : "";
-            if (!val) { showToast("Enter a player name"); return; }
+            if (err) err.classList.add("hidden");
+            if (!val) {
+              if (err) { err.textContent = "Please enter a player name."; err.classList.remove("hidden"); }
+              return;
+            }
+            if (btn) btn.disabled = true;
+            var taken = await isUsernameAlreadyInUse(val, appState.user.code);
+            if (btn) btn.disabled = false;
+            if (taken) {
+              if (err) { err.textContent = "This username is already in use. Try another."; err.classList.remove("hidden"); }
+              return;
+            }
+            var oldName = appState.user.username;
             appState.user.username = val;
+            var accList = loadAccounts();
+            var aIdx = accList.findIndex(function (a) {
+              return a.code === appState.user.code || (oldName && a.username.toLowerCase() === oldName.toLowerCase());
+            });
+            if (aIdx !== -1) {
+              accList[aIdx].username = val;
+              saveAccounts(accList);
+            }
             saveState();
             renderUserUI();
             setText("epHeroName", val);
@@ -4419,6 +5671,43 @@
           var wrSearch = $("inputSearchWorldRank");
           if (wrSearch) wrSearch.addEventListener("input", renderWorldRankPage);
 
+          onClick("btnEditFriendMeta", function () {
+            if (!activeOtherPlayer) return;
+            var inp = $("inputFriendAlias");
+            var tog = $("toggleBestFriend");
+            if (inp) inp.value = getFriendAlias(activeOtherPlayer.code);
+            if (tog) tog.checked = isBestFriend(activeOtherPlayer.code);
+            var m = $("subPageEditFriend");
+            if (m) m.classList.remove("hidden");
+          });
+          onClick("btnCloseEditFriend", function () {
+            var m = $("subPageEditFriend");
+            if (m) m.classList.add("hidden");
+          });
+          onClick("btnSaveFriendMeta", function () {
+            if (!activeOtherPlayer) return;
+            var code = activeOtherPlayer.code;
+            var inp = $("inputFriendAlias");
+            var tog = $("toggleBestFriend");
+            var aliasVal = inp ? inp.value.trim() : "";
+            if (!appState.friendAliases || typeof appState.friendAliases !== "object") appState.friendAliases = {};
+            if (aliasVal) appState.friendAliases[code] = aliasVal;
+            else delete appState.friendAliases[code];
+
+            if (!Array.isArray(appState.bestFriends)) appState.bestFriends = [];
+            var idx = appState.bestFriends.indexOf(code);
+            if (tog && tog.checked) {
+              if (idx === -1) appState.bestFriends.push(code);
+            } else if (idx !== -1) {
+              appState.bestFriends.splice(idx, 1);
+            }
+            saveState();
+            renderMyFriends();
+            openOtherProfile(activeOtherPlayer);
+            var m = $("subPageEditFriend");
+            if (m) m.classList.add("hidden");
+            showToast("Friend settings saved!");
+          });
           onClick("btnCloseOtherProfile", function () {
             var m = $("subPageOtherProfile"); if (m) m.classList.add("hidden");
           });
@@ -4446,6 +5735,28 @@
           onClick("btnFriendsBack", function () { showPage("pageHome"); });
           var sInp = $("inputSearchRegistered");
           if (sInp) sInp.addEventListener("input", renderSearchResults);
+          var fSearchInp = $("inputSearchMyFriends");
+          if (fSearchInp) fSearchInp.addEventListener("input", renderMyFriends);
+          var foGroup = $("friendsOrderGroup");
+          if (foGroup) {
+            var curOrder = (appState.settings && appState.settings.friendsOrder) || "default";
+            var foBtns = foGroup.querySelectorAll("[data-forder]");
+            for (var fi = 0; fi < foBtns.length; fi++) {
+              foBtns[fi].classList.toggle("active", foBtns[fi].getAttribute("data-forder") === curOrder);
+              (function (btn) {
+                btn.addEventListener("click", function () {
+                  var val = btn.getAttribute("data-forder") || "default";
+                  appState.settings.friendsOrder = val;
+                  saveState();
+                  for (var fj = 0; fj < foBtns.length; fj++) {
+                    foBtns[fj].classList.toggle("active", foBtns[fj].getAttribute("data-forder") === val);
+                  }
+                  renderMyFriends();
+                  showToast("Friends order: " + (val === "rank" ? "By Rank" : "Default"));
+                });
+              })(foBtns[fi]);
+            }
+          }
           var friendsPage = $("pageFriends");
           if (friendsPage) {
             var ptrStartY = 0;
@@ -4564,6 +5875,48 @@
           });
 
           // Pass & Play / Bot Setup
+          var passTimerToggle = $("togglePassTurnTimer");
+          if (passTimerToggle) {
+            passTimerToggle.checked = Boolean(passTurnTimerEnabled);
+            passTimerToggle.addEventListener("change", function () {
+              passTurnTimerEnabled = Boolean(passTimerToggle.checked);
+              showToast(passTurnTimerEnabled ? "Pass & Play turn timer enabled (1m + 30s)" : "Pass & Play turn timer disabled");
+            });
+          }
+          onClick("btnSosUploadAvatarPhoto", function () {
+            var up = $("sosAvatarPhotoUpload");
+            if (up) up.click();
+          });
+          var photoUpInp = $("sosAvatarPhotoUpload");
+          if (photoUpInp) {
+            photoUpInp.addEventListener("change", function (e) {
+              var file = e.target.files && e.target.files[0];
+              if (!file) return;
+              var reader = new FileReader();
+              reader.onload = function () {
+                var img = new Image();
+                img.onload = function () {
+                  var size = 160;
+                  var canvas = document.createElement("canvas");
+                  canvas.width = size;
+                  canvas.height = size;
+                  var ctx = canvas.getContext("2d");
+                  var minSide = Math.min(img.width, img.height);
+                  var sx = (img.width - minSide) / 2;
+                  var sy = (img.height - minSide) / 2;
+                  ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                  appState.user.avatarEmoji = canvas.toDataURL("image/jpeg", 0.78);
+                  saveState();
+                  renderUserUI();
+                  renderAvatarInto($("epHeroAvatar"), "16px");
+                  showToast("Profile photo updated!");
+                };
+                img.src = reader.result;
+              };
+              reader.readAsDataURL(file);
+              e.target.value = "";
+            });
+          }
           onClick("btnPassBack", function () { showPage("pageHome"); });
           onClick("btnStartPassPlay", function () {
             var p1 = ($("passP1Name") && $("passP1Name").value.trim()) || "Player 1";
@@ -4754,12 +6107,13 @@
           }
           var fSignUp = $("formSignUp");
           if (fSignUp) {
-            fSignUp.addEventListener("submit", function (e) {
+            fSignUp.addEventListener("submit", async function (e) {
               e.preventDefault();
               var nVal = (($("suName") && $("suName").value) || "").trim();
               var pVal = (($("suPwd") && $("suPwd").value) || "");
               var cVal = (($("suConfirm") && $("suConfirm").value) || "");
               var err = $("suError");
+              var submitBtn = $("btnSignUpSubmit");
               if (!nVal) {
                 if (err) { err.textContent = "Please enter a player name."; err.classList.remove("hidden"); }
                 return;
@@ -4770,6 +6124,13 @@
               }
               if (pVal !== cVal) {
                 if (err) { err.textContent = "Passwords do not match."; err.classList.remove("hidden"); }
+                return;
+              }
+              if (submitBtn) submitBtn.disabled = true;
+              var taken = await isUsernameAlreadyInUse(nVal, "");
+              if (submitBtn) submitBtn.disabled = false;
+              if (taken) {
+                if (err) { err.textContent = "This username is already in use. Try another."; err.classList.remove("hidden"); }
                 return;
               }
               var list = loadAccounts();

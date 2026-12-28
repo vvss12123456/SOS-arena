@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sos-arena-pwa-v6';
+const CACHE_NAME = 'sos-arena-pwa-v11';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png?v=2', './icon-512.png?v=2', './icon.svg?v=2'];
 
 self.addEventListener('install', (event) => {
